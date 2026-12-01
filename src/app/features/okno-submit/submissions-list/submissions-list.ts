@@ -127,13 +127,10 @@ export class SubmissionsList {
     this.currentSorting = type;
 
     this.filteredSubmissions.sort((a, b) => {
-      const [d1, m1, y1] = a.date.split('/').map(Number);
-      const [d2, m2, y2] = b.date.split('/').map(Number);
-
       if (this.currentSorting === SortingType.OldNew) {
-        return new Date(y1, m1 - 1, d1).getTime() - new Date(y2, m2 - 1, d2).getTime();
+        return new Date(a.date).getTime() - new Date(b.date).getTime();
       } else {
-        return new Date(y2, m2 - 1, d2).getTime() - new Date(y1, m1 - 1, d1).getTime();
+        return new Date(b.date).getTime() - new Date(a.date).getTime();
       }
     });
 
