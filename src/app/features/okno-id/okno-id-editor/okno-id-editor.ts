@@ -105,8 +105,9 @@ export class OknoIdEditor {
             const src = this.avatarImg()?.nativeElement.getAttribute('src');
             if (!src) return;
 
-            img.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-            img.src = src;
+            img.src = URL.createObjectURL(jpegBlob);
+
+            this.avatarUpdated.set(true)
           }
         });
       } catch (e) {
