@@ -37,7 +37,13 @@
             >
               oknoId:
               <br>
-              {{Current()?.username}}</span
+                @if (Current()!.username) {
+                  {{Current()!.username}}
+                }
+                @else {
+                  {{Current()!.first_name}}
+                }
+            </span
           >
         </p>
         <hr class="border-blue-700" />
