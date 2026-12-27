@@ -4,6 +4,7 @@ export interface SubmitPayload {
   link: string;
   additionalInfo: string;
   tags: string[];
+  token: string;
 }
 
 export interface SubmissionEditPayload {
@@ -17,6 +18,7 @@ export interface SubmissionEditPayload {
 
 export interface SubmitInfo {
   id: string;
+  userId: number | null
   status: SubmitStatus;
   name: string;
   author: string;
@@ -25,18 +27,9 @@ export interface SubmitInfo {
   tags: string[];
   date: string;
   coverImage: string;
-}
-
-export interface PrivateSubmitInfo {
-  id: string;
-  status: SubmitStatus;
-  name: string;
-  author: string;
-  link: string;
-  additionalInfo: string;
-  tags: string[];
-  date: string;
-  coverImage: string;
+  rating: number,
+  rate: "up" | "down" | null
+  screenshotsCount: number
 }
 
 export interface TagInfo {

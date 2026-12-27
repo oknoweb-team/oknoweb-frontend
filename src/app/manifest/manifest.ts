@@ -20,12 +20,12 @@ export class Manifest {
   constructor(@Inject(DOCUMENT) private document: Document) { }
   ngOnInit() {
     this.document.body.classList.add('min-h-screen');
-    this.document.body.classList.add('bg-[url(/bgmeltedpink.png)]');
+    this.document.body.classList.add('bg-[url(/spider.png)]');
     this.document.body.classList.add('bg-repeat');
   }
   ngOnDestroy() {
     this.document.body.classList.remove('min-h-screen');
-    this.document.body.classList.remove('bg-[url(/bgmeltedpink.png)]');
+    this.document.body.classList.remove('bg-[url(/spider.png)]');
     this.document.body.classList.remove('bg-repeat');
   }
 

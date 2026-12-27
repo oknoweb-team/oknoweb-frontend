@@ -1,10 +1,10 @@
-<div class="flex justify-center mt-5 mb-5 {{margin}} bg-{{bg}}"
+<div class="flex justify-center mt-5 mb-5 bg-{{bg}} w-full h-full hover:scale-101 transition-all"
   [attr.id]="id || null"
 >
   <div
-    class="w-full border-10 3xl:border-20 border-{{borderColor}} border-double px-4 sm:px-6 lg:px-8"
+    class="w-full h-full border-10 3xl:border-20 border-{{borderColor}} border-double px-4 sm:px-6 lg:px-8"
   >
-    <div class="w-full mx-1"
+    <div class="w-full h-full mx-1"
     >
       <ng-content></ng-content>
     </div>

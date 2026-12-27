@@ -15,6 +15,9 @@ import { GamejamsPage } from './features/gamejams-page/gamejams-page';
 import { CommunityContentEditor } from './features/panel/community-content-editor/community-content-editor';
 import { CarnivalRemoteServer } from './features/carnival-remote-server/carnival-remote-server';
 import { CarnivalPage } from './features/carnival-page/carnival-page';
+import { OknoIdLogin } from './features/okno-id/okno-id-login/okno-id-login';
+import { OknoIdMe } from './features/okno-id/okno-id-me/okno-id-me';
+import { PanelOknoIdEditRequests } from './features/panel/panel-okno-id-edit-requests/panel-okno-id-edit-requests';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -24,6 +27,9 @@ export const routes: Routes = [
   { path: 'carnival_test', component: CarnivalRemoteServer },
   { path: 'manifest-prelude', component: ManifestPrelude },
   { path: 'manifest', component: Manifest },
+  { path: 'login', component: OknoIdLogin },
+  { path: 'me', component: OknoIdMe },
+  { path: 'requests', component: PanelOknoIdEditRequests},
   {
     path: 'submit',
     component: Submit,

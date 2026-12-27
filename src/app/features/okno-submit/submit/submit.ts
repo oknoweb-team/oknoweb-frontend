@@ -68,11 +68,12 @@ export class Submit {
         this.author.value != null) {
 
       let payload: SubmitPayload = {
-        name : this.name.value,
-        link : this.link.value,
+        name           : this.name.value,
+        link           : this.link.value,
         additionalInfo : this.additionalInfo.value,
-        author: this.author.value,
-        tags: this.tags
+        author         : this.author.value,
+        tags           : this.tags,
+        token          : "",
       };
 
       this.submitService.submitNew(payload).subscribe(response => {

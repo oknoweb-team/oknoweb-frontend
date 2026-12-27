@@ -1,0 +1,11 @@
+.parent {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* pushes children to top and bottom */
+  min-height: 300px; /* parent needs a height */
+}
+
+/* Or use margin-top: auto on the bottom element */
+.bottom {
+  margin-top: auto;
+}

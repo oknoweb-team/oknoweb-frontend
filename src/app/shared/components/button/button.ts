@@ -10,11 +10,14 @@ import { Router } from '@angular/router';
 export class Button {
   private router = inject(Router);
 
+  @Input('disabled') public disabled = false;
+
   @Input('color') public color: string = '';
   @Input('preset') public preset: string = '';
 
   @Input('target') public target: string = '_blank';
   @Input('routeLink') public routeLink: string = '';
+  @Input('type') public type: string = '';
   @Input('link') public link: string = '';
   @Input('customProperties') public customProperties: string = '';
 

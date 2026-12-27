@@ -5,8 +5,8 @@ import { FormsModule } from '@angular/forms';
 import { PanelSubmitCard } from '../panel-submit-card/panel-submit-card';
 import { Button } from '../../../../shared/components/button/button';
 import { Block } from '../../../../shared/components/block/block';
-import { PrivateSubmitInfo } from '../../../../core/models/submit.model';
 import { PanelPage } from '../../panel-page';
+import { SubmitInfo } from '../../../../core/models/submit.model';
 
 @Component({
   selector: 'app-panel-submit',
@@ -28,10 +28,10 @@ export class PanelSubmit extends PanelPage {
     return this.unverifiedSubmissions();
   })
 
-  private _verified = signal<PrivateSubmitInfo[]>([]);
+  private _verified = signal<SubmitInfo[]>([]);
   readonly verifiedSubmissions = this._verified.asReadonly();
 
-  private _unverified = signal<PrivateSubmitInfo[]>([]);
+  private _unverified = signal<SubmitInfo[]>([]);
   readonly unverifiedSubmissions = this._unverified.asReadonly();
 
   private _error: string | null = null;
@@ -71,7 +71,7 @@ export class PanelSubmit extends PanelPage {
     this._loading.set(true);
     this.panelService.getSubmissions()
       .then(r => { if (!r.ok) throw new Error(r.status + ''); return r.json(); })
-      .then((data: PrivateSubmitInfo[]) => {
+      .then((data: SubmitInfo[]) => {
         this._unverified.set(data.filter(s => s.status === 'unverified'));
         this._verified.set(data.filter(s => s.status !== 'unverified'));
         this._loading.set(false);

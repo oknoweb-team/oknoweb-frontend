@@ -1,0 +1,72 @@
+<link href="https://www.nerdfonts.com/assets/css/webfont.css" rel="stylesheet" />
+
+<app-block>
+  <form [formGroup]="form" (ngSubmit)="apply()" class="block w-full h-full font-main font-bold md:mt-4 md:mb-6">
+    <div class="w-full flex justify-center "
+    >
+      <input #fileInput type="file" accept="image/*" class="hidden" (change)="onFileSelected($event)" />
+      <img
+        [src]="avatar()"
+        alt="loading..."
+        class="object-cover mt-2 mb-2 border-4 border-blue-700 h-full font-main font-bold text-center w-2/3 md:w-1/3 hover:cursor-pointer hover:scale-101 transition-all"
+        (click)="fileInput.click()"
+      />
+    </div>
+
+    <div class="text-2xl md:text-3xl mb-2">
+      Bio
+      <br>
+      <textarea class="border-3 border-blue-800 w-full text-xl h-45 text-center" maxlength="150" formControlName="bio" placeholder="Расскажи про себя, гмдв боец"></textarea>
+    </div>
+
+    <div class="text-2xl md:text-3xl flex">
+      <div class="block w-full">
+        <div class="flex justify-center items-center text-xl mb-2">
+          <i class="text-3xl nf nf-fa-itch_io"></i>
+          <input formControlName="itch" type="url" placeholder="https://yourname.itch.io" class="w-full ml-2"/>
+        </div>
+
+        <div class="flex justify-center items-center text-xl mb-2">
+          <i class="text-3xl nf nf-fa-youtube"> </i>
+          <input formControlName="youtube" type="url" placeholder="https://youtube.com/@channel" class="w-full ml-2"/>
+        </div>
+
+        <div class="flex justify-center items-center text-xl mb-2">
+          <i class="text-3xl nf nf-fa-telegram"> </i>
+          <input formControlName="tg_channel" type="text" placeholder="https://t.me/channel" class="w-full ml-2"/>
+        </div>
+
+        <div class="flex justify-center items-center text-xl mb-2">
+          <i class="text-3xl nf nf-dev-github"> </i>
+          <input formControlName="github" type="url" placeholder="https://github.com/you" class="w-full ml-2"/>
+        </div>
+
+        <div class="flex justify-center items-center text-xl mb-2">
+          <i class="text-3xl nf nf-md-soundcloud"> </i>
+          <input formControlName="soundcloud" type="url" placeholder="https://soundcloud.com/you" class="w-full ml-2"/>
+        </div>
+
+        <div class="flex justify-center items-center text-xl mb-2">
+          <i class="text-3xl nf nf-fa-bandcamp"> </i>
+          <input formControlName="bandcamp" type="url" placeholder="https://you.bandcamp.com" class="w-full ml-2"/>
+        </div>
+
+        <div class="flex justify-center items-center text-xl mb-2">
+          <i class="text-3xl nf nf-fa-bolt"> </i>
+          <input formControlName="boosty" type="url" placeholder="https://boosty.to/you" class="w-full ml-2"/>
+        </div>
+
+        <div class="flex justify-center items-center text-xl mb-2">
+          <i class="text-3xl nf nf-md-web"> </i>
+          <input formControlName="site" type="url" placeholder="https://example.com" class="w-full ml-2"/>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="flex w-full mt-2 mb-2">
+      <app-button class="w-1/2 pr-1" preset="full bluealt2 scale" type="submit" [disabled]="form.invalid">Save</app-button>
+      <app-button class="w-1/2 pl-1" preset="full bluealt2 scale" type="button" (click)="cancel()">Cancel</app-button>
+    </div>
+  </form>
+</app-block>

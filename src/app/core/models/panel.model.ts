@@ -3,3 +3,10 @@ export interface LoginInfo {
   token: string,
   admin: boolean
 }
+export interface EditRequest
+{
+   id: number,
+   userId: number,
+   field: "bio" | "site",
+   value: string | null
+}

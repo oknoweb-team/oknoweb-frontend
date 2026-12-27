@@ -3,7 +3,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Button } from '../../../../shared/components/button/button';
 import { TagSelector } from '../../../okno-submit/tag-selector/tag-selector';
 import { PanelService } from '../../../../core/services/panel-service';
-import { PrivateSubmitInfo, SubmissionEditPayload } from '../../../../core/models/submit.model';
+import { SubmitInfo, SubmissionEditPayload } from '../../../../core/models/submit.model';
 import { PanelSubmissionReviews } from '../panel-submission-reviews/panel-submission-reviews';
 
 @Component({
@@ -12,7 +12,7 @@ import { PanelSubmissionReviews } from '../panel-submission-reviews/panel-submis
   templateUrl: './panel-submit-card.html',
 })
 export class PanelSubmitCard {
-  @Input() submission!: PrivateSubmitInfo;
+  @Input() submission!: SubmitInfo;
   @Output() changed = new EventEmitter<void>();
 
   editMode: boolean = false;

@@ -4,16 +4,16 @@
 
 @if (this.link != '') {
   <a href="{{ this.link }}" target="{{ this.target }}">
-    <button [ngClass]="classes">
+    <button [ngClass]="classes" type="{{this.type}}" [disabled]="disabled">
       <ng-container *ngTemplateOutlet="buttonNGTemplate" />
     </button>
   </a>
 } @else if (this.routeLink != '') {
-  <button [ngClass]="classes" (click)="handleClick($event)">
+  <button [ngClass]="classes" (click)="handleClick($event)" type="{{this.type}}" [disabled]="disabled">
     <ng-container *ngTemplateOutlet="buttonNGTemplate" />
   </button>
 } @else {
-  <button [ngClass]="classes" (click)="handleClick($event)">
+  <button [ngClass]="classes" (click)="handleClick($event)" type="{{this.type}}" [disabled]="disabled">
     <ng-container *ngTemplateOutlet="buttonNGTemplate" />
   </button>
 }

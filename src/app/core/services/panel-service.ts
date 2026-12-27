@@ -3,11 +3,10 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { SubmissionEditPayload, TagCategoryInfo, TagInfo } from '../models/submit.model';
 import {
-  CommunityContent,
   CommunityContentPayload,
   GameJamPayload,
 } from '../models/gamejams.model';
-import { LoginInfo } from '../models/panel.model';
+import { EditRequest, LoginInfo } from '../models/panel.model';
 
 @Injectable({
   providedIn: 'root',
@@ -96,4 +95,17 @@ export class PanelService {
   deleteCommunityContent(id: string) {
     return this.http.post(this.apiUrl + '/community/content/' + id + "/remove", null);
   }
+
+  getEditRequests() {
+    return this.http.get<EditRequest[]>("api/panel/edit_requests")
+  }
+
+  aceptEdit(id: number) {
+    return this.http.get("api/panel/edit_requests/"+id+"/accept" )
+  }
+
+  rejectEdit(id: number) {
+    return this.http.get("api/panel/edit_requests/" + id+"/reject" )
+  }
+
 }

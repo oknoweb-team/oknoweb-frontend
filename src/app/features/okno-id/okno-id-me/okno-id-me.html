@@ -1,0 +1,28 @@
+<app-sidebar [navigation]="[]">
+  @if (Current() != null)
+  {
+    <div class="md:px-[2vw] md:pt-4">
+      @if (!Edit()) {
+        <app-okno-id-block [oknoId]="Current()!"></app-okno-id-block>
+
+        <div class="font-bold font-main text-right text-3xl text-blue-900 mt-4">
+           <p class="mt-2">
+             <span
+               class="inline-block transition-all duration-100 hover:scale-102  text-blue-800 hover:cursor-pointer hover:text-blue-700"
+               (click)="toggleEdit()"
+               >
+                 <div class="mr-4 flex justify-center items-center text-3xl">
+                   <i class="nf nf-md-pencil mr-2 text-2xl"> </i>
+                   edit
+                 </div>
+               </span>
+            </p>
+         </div>
+
+      }
+      @else {
+        <app-okno-id-editor [oknoId]="Current()!" (quit)="toggleEdit()"></app-okno-id-editor>
+      }
+    </div>
+  }
+</app-sidebar>

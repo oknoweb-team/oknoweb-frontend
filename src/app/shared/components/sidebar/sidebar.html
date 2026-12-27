@@ -4,187 +4,195 @@
   </div>
 </ng-template>
 
-<ng-template #oknologo>
-</ng-template>
+<ng-template #oknologo> </ng-template>
 
-  @if (isHorizontal())
-  {
-    <div class="flex h-screen w-screen overflow-hidden">
-      <aside
-        [ngClass]="isExpanded() ? 'w-90' : 'w-16'"
-        class="block text-left shrink-0 bg-white border-r-4 border-r-pink-500 outline-white outline-4 transition-all duration-200 ease-in-out">
-        @if (isExpanded())
-        {
-        <div class="flex w-full justify-center px-4 pt-3 font-bold">
-          <app-button preset="full bluealt2" (onClick)="expand()" class="w-full"> <<< </app-button>
-        </div>
-        <div class="mb-4 text-nowrap border-b-4 border-pink-500 pb-4 mx-4">
-          <div class="block font-main font-bold pt-4">
-            <button
-              routerLink="/home"
-              class="text-black hover:text-blue-500 text-4xl hover:cursor-pointer mb-2 hover:scale-110 transition-all duration-50 ">
-               > ГЛАВНАЯ
-            </button>
-            <br>
-            <button
-              routerLink="/submit"
-              class="text-black hover:text-blue-500 text-4xl hover:cursor-pointer mb-2 hover:scale-110 transition-all duration-50 ">
-               > SUBMITНУТЬ
-            </button>
-            <br>
-            <button
-              routerLink="/submissions"
-              class="text-black hover:text-blue-500 text-4xl hover:cursor-pointer mb-2 hover:scale-110 transition-all duration-50 ">
-               > САБМИТЫ
-            </button>
-            <br>
-            <button
-              routerLink="/manifest-prelude"
-              class="text-black hover:text-pink-500 text-4xl hover:cursor-pointer mb-2 hover:scale-110 transition-all duration-50 ">
-               > МАНИФЕСТ
-            </button>
-            <br>
-            <button
-              routerLink="/gamejams"
-              class="text-black hover:text-blue-500 text-4xl hover:cursor-pointer mb-2 hover:scale-110 transition-all duration-50 ">
-               > ДЖЕМЫ
-            </button>
-          </div>
-        </div>
-
-        <div class="w-full mt-4">
-          @for (item of navigation; track $index) {
-            <div class="w-full flex justify-left mx-4">
-              <button (click)="scrollToSection(item[1])" class="text-center font-main font-bold text-black hover:text-blue-500 text-3xl hover:scale-105 transition-all duration-50 hover:cursor-pointer">
-                  @if (item[1] == activeId()) {
-                    <div class="text-blue-500"> > {{item[0]}} </div>
-                  }
-                  @else {
-                    {{item[0]}}
-                  }
-              </button>
-            </div>
-          }
-        </div>
-        }
-        @else
-        {
-        <div class="relative flex overflow-x-hidden">
-          <div class="w-full h-full justify-center pt-3 inline-flex gap-3">
-            <app-button preset="full" (onClick)="expand()" class="w-full h-full">
-              <div class="[writing-mode:vertical-rl] pl-3 text-blue-500 font-bold flex-nowrap text-nowrap runningLine">
-                gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb
-                gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb
-                gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb
-                gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb
-                gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb
-                gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb
-              </div>
-              <div class="area-hidden [writing-mode:vertical-rl] pl-3 text-blue-500 font-bold flex-nowrap text-nowrap runningLine">
-                gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb
-                gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb
-                gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb
-                gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb
-                gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb
-                gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb
-              </div>
-            </app-button>
-          </div>
-        </div>
-        }
-      </aside>
-
-      <main class="flex-1 overflow-y-auto">
-        <ng-container *ngTemplateOutlet="content" />
-      </main>
+@if (isHorizontal()) {
+<div class="flex h-screen w-screen overflow-hidden">
+  <aside
+    [ngClass]="isExpanded() ? 'w-90' : 'w-16'"
+    class="flex flex-col h-full text-left shrink-0 bg-white border-r-4 border-r-pink-500 outline-white outline-4 transition-all duration-200 ease-in-out"
+  >
+    @if (isExpanded()) {
+    <div class="flex w-full justify-center px-4 pt-3 font-bold">
+      <app-button preset="full bluealt2" (onClick)="expand()" class="w-full"> <<< </app-button>
     </div>
-  }
-  @else
-  {
-    <div class="min-h-screen flex flex-col">
-      <main class="flex-1 pb-20">
-        <ng-container *ngTemplateOutlet="content"/>
-      </main>
-
-      <div
-        [ngClass]="isExpanded() ? 'h-full' : 'h-16'"
-        class="fixed bottom-0 z-50 left-0 right-0 border-t flex items-center justify-around transition-all duratoin-100 ease-in-out">
-        @if (isExpanded())
-        {
-          <div class="absolute bottom-0 w-full block bg-white border-t-4 border-pink-500 justify-center">
-            <div class="text-center">
-              <div class="block font-main font-bold pt-4 border-b-4 border-pink-500 mx-4">
-                <button
-                  routerLink="/home"
-                  class="text-black hover:text-blue-500 text-4xl hover:text-5xl hover:cursor-pointer mb-2">
-                    ГЛАВНАЯ
-                  </button>
-                  <br>
-                <button
-                  routerLink="/submit"
-                  class="text-black hover:text-blue-500 text-4xl hover:text-5xl hover:cursor-pointer mb-2">
-                    SUBMITНУТЬ
-                </button>
-                <br>
-                <button
-                  routerLink="/submissions"
-                  class="text-black hover:text-blue-500 text-4xl hover:text-5xl hover:cursor-pointer mb-2">
-                    САБМИТЫ
-                </button>
-                <br>
-                <button
-                  routerLink="/manifest-prelude"
-                  class="text-black hover:text-pink-500 text-4xl hover:text-5xl hover:cursor-pointer mb-2">
-                    МАНИФЕСТ
-                </button>
-                <br>
-                <button
-                  routerLink="/gamejams"
-                  class="text-black hover:text-blue-500 text-4xl hover:text-5xl hover:cursor-pointer mb-2">
-                    ДЖЕМЫ
-                </button>
-              </div>
-
-              <div class="mt-4 mx-4">
-                @for (item of navigation; track $index) {
-                  <button (click)="scrollToSection(item[1])" class="font-main font-bold text-black hover:text-blue-500 text-3xl hover:text-4xl hover:cursor-pointer">
-                    @if (item[1] == activeId()) {
-                      <div class="text-blue-500"> > {{item[0]}} </div>
-                    }
-                    @else {
-                      {{item[0]}}
-                    }
-                  </button>
-                  <br>
-                }
-              </div>
-            </div>
-
-            <div class="bg-white h-30 w-full justify-center">
-              <button (click)="expand()" class="inline-flex w-full h-full">
-                <img
-                  class="w-full object-contain object-center flex justify-center"
-                  src="okno_red.png"
-                  alt="OKNO"
-                />
-              </button>
-            </div>
-          </div>
-        }
-        @else
-        {
-          <div class="w-full flex fixed bottom-0 z-50 bg-white border-t-4 border-pink-500 justify-center">
-            <div class="flex w-1/6 justify-items-center">
-              <button (click)="expand()" class="inline-flex w-full h-full">
-                  <img
-                    class="w-full object-contain object-center flex justify-center"
-                    src="okno_red.png"
-                    alt="OKNO"
-                  />
-                </button>
-            </div>
-          </div>
-        }
+    <div class="mb-4 text-nowrap border-b-4 border-pink-500 pb-4 mx-4">
+      <div class="block font-main font-bold pt-4">
+        <button
+          routerLink="/home"
+          class="text-black hover:text-blue-500 text-4xl hover:cursor-pointer mb-2 hover:scale-110 transition-all duration-50"
+        >
+          > ГЛАВНАЯ
+        </button>
+        <br />
+        <button
+          routerLink="/submit"
+          class="text-black hover:text-blue-500 text-4xl hover:cursor-pointer mb-2 hover:scale-110 transition-all duration-50"
+        >
+          > SUBMITНУТЬ
+        </button>
+        <br />
+        <button
+          routerLink="/submissions"
+          class="text-black hover:text-blue-500 text-4xl hover:cursor-pointer mb-2 hover:scale-110 transition-all duration-50"
+        >
+          > САБМИТЫ
+        </button>
+        <br />
+        <button
+          routerLink="/manifest-prelude"
+          class="text-black hover:text-pink-500 text-4xl hover:cursor-pointer mb-2 hover:scale-110 transition-all duration-50"
+        >
+          > МАНИФЕСТ
+        </button>
+        <br />
+        <button
+          routerLink="/gamejams"
+          class="text-black hover:text-blue-500 text-4xl hover:cursor-pointer mb-2 hover:scale-110 transition-all duration-50"
+        >
+          > ДЖЕМЫ
+        </button>
       </div>
     </div>
-  }
+
+    <div class="w-full mt-4">
+      @for (item of navigation; track $index) {
+      <div class="w-full flex justify-left mx-4">
+        <button
+          (click)="scrollToSection(item[1])"
+          class="text-center font-main font-bold text-black hover:text-blue-500 text-3xl hover:scale-105 transition-all duration-50 hover:cursor-pointer"
+        >
+          @if (item[1] == activeId()) {
+          <div class="text-blue-500">> {{item[0]}} </div>
+          } @else { {{item[0]}} }
+        </button>
+      </div>
+      }
+    </div>
+
+    <div class="mt-auto">
+      <app-okno-id-current></app-okno-id-current>
+    </div>
+    } @else {
+    <div class="relative flex overflow-x-hidden">
+      <div class="w-full h-full justify-center pt-3 inline-flex gap-3">
+        <app-button preset="full" (onClick)="expand()" class="w-full h-full">
+          <div
+            class="[writing-mode:vertical-rl] pl-3 text-blue-500 font-bold flex-nowrap text-nowrap runningLine"
+          >
+            gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv
+            oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv
+            gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv
+            gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb
+            gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb
+          </div>
+          <div
+            class="area-hidden [writing-mode:vertical-rl] pl-3 text-blue-500 font-bold flex-nowrap text-nowrap runningLine"
+          >
+            gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv
+            oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv
+            gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv
+            gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb
+            gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb gmdv gmdv gmdv oknoweb
+          </div>
+        </app-button>
+      </div>
+    </div>
+    }
+  </aside>
+
+  <main class="flex-1 overflow-y-auto">
+    <ng-container *ngTemplateOutlet="content" />
+  </main>
+</div>
+} @else {
+<div class="min-h-screen flex flex-col">
+  <main class="flex-1 pb-20">
+    <ng-container *ngTemplateOutlet="content" />
+  </main>
+
+  <div
+    [ngClass]="isExpanded() ? 'h-full' : 'h-16'"
+    class="fixed bottom-0 z-50 left-0 right-0 border-t flex items-center justify-around transition-all duratoin-100 ease-in-out"
+  >
+    @if (isExpanded()) {
+    <div class="absolute bottom-0 w-full block bg-white border-t-4 border-pink-500 justify-center">
+      <div class="text-center">
+        <div class="block font-main font-bold pt-4 border-b-4 border-pink-500 mx-4">
+          <button
+            routerLink="/home"
+            class="text-black hover:text-blue-500 text-4xl hover:text-5xl hover:cursor-pointer mb-2"
+          >
+            ГЛАВНАЯ
+          </button>
+          <br />
+          <button
+            routerLink="/submit"
+            class="text-black hover:text-blue-500 text-4xl hover:text-5xl hover:cursor-pointer mb-2"
+          >
+            SUBMITНУТЬ
+          </button>
+          <br />
+          <button
+            routerLink="/submissions"
+            class="text-black hover:text-blue-500 text-4xl hover:text-5xl hover:cursor-pointer mb-2"
+          >
+            САБМИТЫ
+          </button>
+          <br />
+          <button
+            routerLink="/manifest-prelude"
+            class="text-black hover:text-pink-500 text-4xl hover:text-5xl hover:cursor-pointer mb-2"
+          >
+            МАНИФЕСТ
+          </button>
+          <br />
+          <button
+            routerLink="/gamejams"
+            class="text-black hover:text-blue-500 text-4xl hover:text-5xl hover:cursor-pointer mb-2"
+          >
+            ДЖЕМЫ
+          </button>
+        </div>
+
+        <div class="mt-4 mx-4">
+          @for (item of navigation; track $index) {
+          <button
+            (click)="scrollToSection(item[1])"
+            class="font-main font-bold text-black hover:text-blue-500 text-3xl hover:text-4xl hover:cursor-pointer"
+          >
+            @if (item[1] == activeId()) {
+            <div class="text-blue-500">> {{item[0]}}</div>
+            } @else { {{item[0]}} }
+          </button>
+          <br />
+          }
+        </div>
+      </div>
+
+      <div class="bg-white h-30 w-full justify-center">
+        <button (click)="expand()" class="inline-flex w-full h-full">
+          <img
+            class="w-full object-contain object-center flex justify-center"
+            src="okno_red.png"
+            alt="OKNO"
+          />
+        </button>
+      </div>
+    </div>
+    } @else {
+    <div class="w-full flex fixed bottom-0 z-50 bg-white border-t-4 border-pink-500 justify-center">
+      <div class="flex w-1/6 justify-items-center">
+        <button (click)="expand()" class="inline-flex w-full h-full">
+          <img
+            class="w-full object-contain object-center flex justify-center"
+            src="okno_red.png"
+            alt="OKNO"
+          />
+        </button>
+      </div>
+    </div>
+    }
+  </div>
+</div>
+}
