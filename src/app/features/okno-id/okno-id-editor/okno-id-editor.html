@@ -6,14 +6,20 @@
       <input #fileInput type="file" accept="image/*" class="hidden" (change)="onFileSelected($event)" />
 
       <!-- wrapper sized to the image, so the overlay matches the image -->
-      <div class="relative inline-block mt-2 mb-2 w-2/3 md:w-1/3">
+      <div class="group relative inline-block mt-2 mb-2 w-2/3 md:w-1/3 hover:scale-101 transition-all">
         <img
           #avatarImg
           [src]="avatar()"
           alt="loading..."
-          class="block w-full border-4 border-blue-700 object-cover font-main font-bold text-center hover:cursor-pointer hover:scale-101 transition-all"
-          (click)="fileInput.click()"
+          class="block w-full border-4 border-blue-700 object-cover font-main font-bold text-center"
         />
+
+        <div
+          class="absolute inset-0 flex items-center justify-center bg-blue-500/50 text-white font-bold opacity-0 transition-opacity group-hover:opacity-100 hover:cursor-pointer"
+          (click)="fileInput.click()"
+        >
+          Обновить
+        </div>
 
         @if (avatarUpdated()) {
           <span
