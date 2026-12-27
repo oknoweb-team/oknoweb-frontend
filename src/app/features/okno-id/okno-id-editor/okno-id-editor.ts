@@ -6,7 +6,6 @@ import { FormControl } from '@angular/forms';
 import { Button } from '../../../shared/components/button/button';
 import { Block } from '../../../shared/components/block/block';
 import { OknoIdService } from '../../../core/services/oknoid-service';
-import { OknoIdBlock } from '../okno-id/okno-id-block';
 
 type OknoIdForm = FormGroup<{
   bio: FormControl<string | null>;
@@ -30,9 +29,13 @@ export class OknoIdEditor {
   private readonly fb = inject(FormBuilder);
   private readonly oknoIdService = inject(OknoIdService);
 
+  public avatarUpdated = signal(false);
+
+  public avatar = signal("");
   public sendingChanges = signal(false);
 
   @Input() public oknoId!: OknoId;
+
   readonly quit = output<void>();
   readonly busy = signal(false);
   readonly error = signal<string | null>(null);
@@ -75,18 +78,11 @@ export class OknoIdEditor {
       boosty: oknoId.boosty,
       site: oknoId.site,
     });
+    this.avatar.set(this.oknoIdService.getAvatarLink());
   }
 
   createOknoIdEdit(): OknoIdEdit {
     return this.form.getRawValue();
-  }
-
-  uploadAvatar() {
-    console.log("kdsjfslkfdj")
-  }
-
-  avatar() : string{
-    return this.oknoIdService.getAvatarLink();
   }
 
   async onFileSelected(event: Event): Promise<void> {
@@ -101,7 +97,11 @@ export class OknoIdEditor {
       try {
         const jpegBlob = await this.recodetoJpeg(file, 512, 0.85);
 
-        this.oknoIdService.uploadAvatar(jpegBlob).subscribe(() => console.log("dfkdsjfldsjflkj"));
+        this.oknoIdService.uploadAvatar(jpegBlob).subscribe(() => {
+          this.avatar.set("");
+          this.avatar.set(this.oknoIdService.getAvatarLink());
+          this.avatarUpdated.set(true);
+        });
       } catch (e) {
         this.error.set(e instanceof Error ? e.message : 'Failed to process image');
       } finally {
@@ -109,12 +109,11 @@ export class OknoIdEditor {
       }
     }
 
-
   //todo move to another class
   private async recodetoJpeg(
       file: File,
-      maxSize: number,
-      quality: number
+      targetSize = 800,
+      quality = 0.85
     ): Promise<Blob> {
       if (!file.type.startsWith('image/')) {
         throw new Error('Not an image file');
@@ -122,19 +121,23 @@ export class OknoIdEditor {
 
       const bitmap = await this.loadBitmap(file);
 
-      const scale = Math.min(1, maxSize / Math.max(bitmap.width, bitmap.height));
-      const w = Math.round(bitmap.width * scale);
-      const h = Math.round(bitmap.height * scale);
+      // Largest centered square from the source
+      const side = Math.min(bitmap.width, bitmap.height);
+      const sx = (bitmap.width - side) / 2;
+      const sy = (bitmap.height - side) / 2;
 
       const canvas = document.createElement('canvas');
-      canvas.width = w;
-      canvas.height = h;
+      canvas.width = targetSize;
+      canvas.height = targetSize;
       const ctx = canvas.getContext('2d');
       if (!ctx) throw new Error('Canvas not supported');
 
+      // White background — JPEG has no alpha
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, w, h);
-      ctx.drawImage(bitmap, 0, 0, w, h);
+      ctx.fillRect(0, 0, targetSize, targetSize);
+
+      // Center-crop the short side and scale to 800×800
+      ctx.drawImage(bitmap, sx, sy, side, side, 0, 0, targetSize, targetSize);
 
       if ('close' in bitmap) bitmap.close();
 
