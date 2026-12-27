@@ -14,6 +14,7 @@ export interface SubmissionEditPayload {
   author: string;
   tags: string[];
   date: string;
+  token: string;
 }
 
 export interface SubmitInfo {

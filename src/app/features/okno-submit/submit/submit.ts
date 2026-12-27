@@ -73,7 +73,7 @@ export class Submit {
         additionalInfo : this.additionalInfo.value,
         author         : this.author.value,
         tags           : this.tags,
-        token          : "",
+        token          : null,
       };
 
       this.submitService.submitNew(payload).subscribe(response => {

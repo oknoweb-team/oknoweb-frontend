@@ -9,7 +9,7 @@ import { SubmissionReview, SubmitInfo, SubmitPayload, TagCategoryInfo, TagInfo }
 export class SubmitService {
   constructor(private http: HttpClient) {}
 
-  apiUrl: string = "/api/v2";
+  apiUrl: string = "/api";
 
   submitNew(payload: SubmitPayload): Observable<SubmitInfo>
   {
@@ -23,17 +23,17 @@ export class SubmitService {
 
   getSubmissions(): Observable<SubmitInfo[]>
   {
-    return this.http.get<SubmitInfo[]>(this.apiUrl + "/submissions");
+    return this.http.get<SubmitInfo[]>(this.apiUrl + "/v2/submissions");
   }
 
   getSubmissionsCount(): Observable<number>
   {
-    return this.http.get<number>(this.apiUrl + "/submissions/verified/count");
+    return this.http.get<number>(this.apiUrl + "/v2/submissions/verified/count");
   }
 
   getSubmission(id: string): Observable<SubmitInfo>
   {
-    return this.http.get<SubmitInfo>(this.apiUrl + "/submissions/" + id);
+    return this.http.get<SubmitInfo>(this.apiUrl + "/v2/submissions/" + id);
   }
 
   getSubmissionHorizontalCover(id: string): Observable<Blob>
