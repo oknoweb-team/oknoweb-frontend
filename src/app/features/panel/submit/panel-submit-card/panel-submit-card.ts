@@ -64,7 +64,8 @@ export class PanelSubmitCard {
       link : this.editLink.value || "",
       additionalInfo : this.editAdditionalInfo.value || "",
       date: this.editDate.value || "",
-      tags: this.editTags
+      tags: this.editTags,
+      token: null
     };
 
     this.panelService.editSubmission(this.submission.id, payload).subscribe(o => this.changed.emit());
