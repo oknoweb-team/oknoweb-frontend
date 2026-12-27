@@ -9,7 +9,7 @@ import { SubmissionReview, SubmitInfo, SubmitPayload, TagCategoryInfo, TagInfo }
 export class SubmitService {
   constructor(private http: HttpClient) {}
 
-  apiUrl: string = "/api";
+  apiUrl: string = "/api/v2";
 
   submitNew(payload: SubmitPayload): Observable<SubmitInfo>
   {

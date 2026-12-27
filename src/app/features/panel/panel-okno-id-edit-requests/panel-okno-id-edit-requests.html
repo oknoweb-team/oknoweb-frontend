@@ -1,8 +1,29 @@
 @for (item of requests(); track $index) {
   {{item.id}}
+  <br>
   {{item.userId}}
+  <br>
   {{item.value}}
 
-  <button (click)="accept(item.id)">accept</button>
-  <button (click)="reject(item.id)">reject</button>
+  <br>
+  <div class="w-full ">
+    <br>
+    <button
+      type="button"
+      (click)="accept(item.id)"
+      class="rounded bg-green-600 px-3 py-1.5 text-sm text-white hover:bg-green-700 disabled:opacity-50"
+    >
+      Accept
+    </button>
+    <br>
+
+    <button
+      type="button"
+      (click)="reject(item.id)"
+      class="rounded bg-green-600 px-3 py-1.5 text-sm text-white hover:bg-green-700 disabled:opacity-50"
+    >
+      Reject
+    </button>
+  </div>
+  @@@@@@@@@@@@@@@@@@
 }
