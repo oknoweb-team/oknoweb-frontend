@@ -33,7 +33,7 @@ export class SubmitService {
 
   getSubmission(id: string): Observable<SubmitInfo>
   {
-    return this.http.get<SubmitInfo>(this.apiUrl + "/v2/submissions/" + id);
+    return this.http.get<SubmitInfo>(this.apiUrl + "/submissions/" + id);
   }
 
   getSubmissionHorizontalCover(id: string): Observable<Blob>

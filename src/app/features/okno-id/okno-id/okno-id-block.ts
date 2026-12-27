@@ -20,6 +20,11 @@ export class OknoIdBlock {
     return link.replace("https://", "").replace("www.", "")
   }
 
+  nickname(): string {
+    if (this.oknoId.username) return this.oknoId.username;
+    return this.oknoId.first_name;
+  }
+
   rep(): number {
     return this.oknoId.reputation;
   }
