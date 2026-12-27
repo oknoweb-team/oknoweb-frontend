@@ -21,7 +21,7 @@ export class PanelOknoIdEditRequests
   }
 
   accept(id: number) {
-    this.panelService.aceptEdit(id)
+    this.panelService.aceptEdit(id).subscribe(() => this.loadEdits())
 
   }
   reject(id: number) {

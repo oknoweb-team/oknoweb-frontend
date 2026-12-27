@@ -102,11 +102,11 @@ export class PanelService {
   }
 
   aceptEdit(id: number) {
-    return this.http.get("api/panel/edit_requests/"+id+"/accept" )
+    return this.http.post("api/panel/edit_requests/"+id+"/approve", null)
   }
 
   rejectEdit(id: number) {
-    return this.http.get("api/panel/edit_requests/" + id+"/reject" )
+    return this.http.post("api/panel/edit_requests/" + id+"/reject", null)
   }
 
 }
