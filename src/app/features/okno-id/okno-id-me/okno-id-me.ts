@@ -7,10 +7,11 @@ import { Button } from '../../../shared/components/button/button';
 import { OknoIdBlock } from '../okno-id/okno-id-block';
 import { OknoIdEditor } from '../okno-id-editor/okno-id-editor';
 import { Router } from '@angular/router';
+import { OknoIdCardDownload } from '../okno-id-card-download/okno-id-card-download';
 
 @Component({
   selector: 'app-okno-id-me',
-  imports: [Block, Button, Sidebar, OknoIdBlock, OknoIdEditor],
+  imports: [Block, Button, Sidebar, OknoIdBlock, OknoIdEditor, OknoIdCardDownload],
   templateUrl: './okno-id-me.html',
   styleUrl: './okno-id-me.css',
 })

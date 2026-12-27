@@ -2,6 +2,7 @@ import { Component, inject, Input } from '@angular/core';
 import { OknoId } from '../../../core/models/oknoid.models';
 import { Block } from '../../../shared/components/block/block';
 import { OknoIdService } from '../../../core/services/oknoid-service';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-okno-id-block',
@@ -11,6 +12,8 @@ import { OknoIdService } from '../../../core/services/oknoid-service';
 })
 export class OknoIdBlock {
   private oknoIdService = inject(OknoIdService);
+  private readonly http = inject(HttpClient);
+
   @Input() public oknoId!: OknoId;
 
   format(link:string): string {
@@ -55,5 +58,21 @@ export class OknoIdBlock {
 
   avatar(): string {
     return this.oknoIdService.getAvatarLinkOf(this.oknoId.id);
+  }
+
+  downloadImage(url: string, filename = `okno_id_#${this.oknoId.id}.jpg`): void {
+    this.http.get(url, { responseType: 'blob' }).subscribe({
+      next: (blob) => {
+        const objectUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = objectUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(objectUrl);
+      },
+      error: (err) => console.log('fail', err),
+    });
   }
 }

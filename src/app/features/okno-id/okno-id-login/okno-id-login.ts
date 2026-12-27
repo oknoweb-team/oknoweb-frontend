@@ -1,4 +1,4 @@
-import { Component, DOCUMENT, Inject, inject } from '@angular/core';
+import { Component, DOCUMENT, Inject, inject, signal } from '@angular/core';
 import { OknoIdService } from '../../../core/services/oknoid-service';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -22,7 +22,7 @@ export class OknoIdLogin {
 
   public token = '';
   public isLoading = false;
-  public error = '';
+  public error = signal('');
 
   constructor(@Inject(DOCUMENT) private document: Document) {}
 
@@ -36,14 +36,11 @@ export class OknoIdLogin {
     this.isLoading = true;
     this.oknoIdService.login(this.token).subscribe({
       next: () => {
-        // runs on success (HTTP 2xx)
         this.router.navigate(['/home']);
         this.isLoading = false;
       },
       error: (err: HttpErrorResponse) => {
-        // runs on failure (HTTP 4xx/5xx, network error)
-        console.log('fail');
-        this.error = "Неверный токен";
+        this.error.set("Неверный токен");
         this.isLoading = false;
       },
     });;
