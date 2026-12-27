@@ -34,10 +34,8 @@ export class PanelLogin {
   }
 
   login() {
-    this.panelService.login(this.username, this.password).subscribe({
+    this.panelService.login(this.username).subscribe({
       next: (info) => {
-        localStorage.setItem('is-admin', info.admin ? 'true' : 'false')
-
         this.router.navigate(['/panel']);
       },
       error: () => {

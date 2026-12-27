@@ -1,5 +1,5 @@
 import { Observable } from 'rxjs';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { SubmissionEditPayload, TagCategoryInfo, TagInfo } from '../models/submit.model';
 import {
@@ -18,11 +18,12 @@ export class PanelService {
 
   private apiUrl: string = '/api/panel';
 
-  login(username: string, password: string): Observable<LoginInfo> {
-    return this.http.post<LoginInfo>(this.apiUrl + '/login', {
-      "username": username,
-      "password": password
+  login(token: string): Observable<Object> {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
     });
+
+    return this.http.post(this.apiUrl + '/login', `"${token}"`, { headers });
   }
 
   checkLogin(): Observable<Object> {
@@ -30,7 +31,7 @@ export class PanelService {
   }
 
   getSubmissions(): Promise<Response> {
-    return fetch(this.apiUrl + '/submissions');
+    return fetch(this.apiUrl + '/v2/submissions');
   }
 
   rejectSubmission(submissionId: string) {
