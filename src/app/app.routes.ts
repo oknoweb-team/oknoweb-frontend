@@ -32,7 +32,7 @@ export const routes: Routes = [
   { path: 'me', component: OknoIdMe },
   { path: 'requests', component: PanelOknoIdEditRequests},
   {
-    path: 'oknoid/:id',
+    path: 'users/:id',
     component: OknoIdPage,
   },
   {

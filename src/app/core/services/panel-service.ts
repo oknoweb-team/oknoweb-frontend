@@ -31,7 +31,7 @@ export class PanelService {
   }
 
   getSubmissions(): Promise<Response> {
-    return fetch(this.apiUrl + '/v2/submissions');
+    return fetch(this.apiUrl + '/submissions');
   }
 
   rejectSubmission(submissionId: string) {
