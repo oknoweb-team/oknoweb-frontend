@@ -26,6 +26,8 @@ type OknoIdForm = FormGroup<{
   styleUrl: './okno-id-editor.css',
 })
 export class OknoIdEditor {
+  @Input() public oknoId!: OknoId;
+
   private readonly fb = inject(FormBuilder);
   private readonly oknoIdService = inject(OknoIdService);
 
@@ -33,8 +35,6 @@ export class OknoIdEditor {
 
   public avatar = signal("");
   public sendingChanges = signal(false);
-
-  @Input() public oknoId!: OknoId;
 
   readonly quit = output<void>();
   readonly busy = signal(false);
@@ -90,7 +90,7 @@ export class OknoIdEditor {
   async onFileSelected(event: Event): Promise<void> {
       const input = event.target as HTMLInputElement;
       const file = input.files?.[0];
-      input.value = ''; // allow re-selecting the same file
+      input.value = '';
       if (!file) return;
 
       this.error.set(null);

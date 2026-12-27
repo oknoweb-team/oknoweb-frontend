@@ -1,4 +1,4 @@
-<div class="font-main font-bold text-2xl mb-4 ml-4">
+<div class="font-main font-bold text-2xl mb-4 ml-4 h-full">
   @if (Loading()) {
     ...
   }
@@ -8,7 +8,7 @@
         <hr class="border-blue-700" />
         <p class="mt-2 mb-2">
           <span
-            class="inline-block transition-all duration-100 hover:scale-102  text-blue-500 hover:cursor-pointer hover:text-blue-400 "
+            class="inline-block transition-all duration-100 hover:scale-102  text-blue-500 hover:cursor-pointer hover:text-blue-400"
             routerLink="/login"
             routerLinkActive="active"
             rel="noopener noreferrer"
@@ -20,7 +20,7 @@
       </div>
     }
     @else {
-      <div class="flex text-blue-500 transition-all duration-100 hover:scale-102 hover:cursor-pointer "
+      <div class="flex text-blue-500 transition-all duration-100 hover:scale-102 hover:cursor-pointer"
         routerLink="/me"
         routerLinkActive="active"
         rel="noopener noreferrer"
@@ -29,20 +29,22 @@
         <img
           [src]="avatar()"
           alt="loading..."
-          class="object-cover mt-2 mb-2 border-4 border-blue-700 h-full font-main font-bold text-center w-1/3 md:w-1/5"
+          class="object-cover mt-2 mb-2 border-4 border-blue-700 h-16 md:h-full font-main font-bold text-center md:w-1/5"
         />
         <p class="m-2">
           <span
-            class="inline-block  hover:text-blue-400 "
+            class="inline-block  hover:text-blue-400"
             >
               oknoId:
               <br>
+              <span>
                 @if (Current()!.username) {
                   {{Current()!.username}}
                 }
                 @else {
                   {{Current()!.first_name}}
                 }
+              </span>
             </span
           >
         </p>

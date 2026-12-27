@@ -106,93 +106,92 @@
   </main>
 </div>
 } @else {
-<div class="min-h-screen flex flex-col">
-  <main class="flex-1 pb-20">
-    <ng-container *ngTemplateOutlet="content" />
-  </main>
-
+<aside>
   <div
-    [ngClass]="isExpanded() ? 'h-full' : 'h-16'"
-    class="fixed bottom-0 z-50 left-0 right-0 border-t flex items-center justify-around transition-all duratoin-100 ease-in-out"
+    class="fixed bottom-0 inset-x-0 z-50 bg-white border-t-4 border-pink-500"
   >
-    @if (isExpanded()) {
-    <div class="absolute bottom-0 w-full block bg-white border-t-4 border-pink-500 justify-center">
-      <div class="text-center">
-        <div class="block font-main font-bold pt-4 border-b-4 border-pink-500 mx-4">
-          <button
-            routerLink="/home"
-            class="text-black hover:text-blue-500 text-4xl hover:text-5xl hover:cursor-pointer mb-2"
-          >
-            ГЛАВНАЯ
-          </button>
-          <br />
-          <button
-            routerLink="/submit"
-            class="text-black hover:text-blue-500 text-4xl hover:text-5xl hover:cursor-pointer mb-2"
-          >
-            SUBMITНУТЬ
-          </button>
-          <br />
-          <button
-            routerLink="/submissions"
-            class="text-black hover:text-blue-500 text-4xl hover:text-5xl hover:cursor-pointer mb-2"
-          >
-            САБМИТЫ
-          </button>
-          <br />
-          <button
-            routerLink="/manifest-prelude"
-            class="text-black hover:text-pink-500 text-4xl hover:text-5xl hover:cursor-pointer mb-2"
-          >
-            МАНИФЕСТ
-          </button>
-          <br />
-          <button
-            routerLink="/gamejams"
-            class="text-black hover:text-blue-500 text-4xl hover:text-5xl hover:cursor-pointer mb-2"
-          >
-            ДЖЕМЫ
-          </button>
-        </div>
-
-        <div class="mt-4 mx-4">
-          @for (item of navigation; track $index) {
-          <button
-            (click)="scrollToSection(item[1])"
-            class="font-main font-bold text-black hover:text-blue-500 text-3xl hover:text-4xl hover:cursor-pointer"
-          >
-            @if (item[1] == activeId()) {
-            <div class="text-blue-500">> {{item[0]}}</div>
-            } @else { {{item[0]}} }
-          </button>
-          <br />
-          }
-        </div>
-      </div>
-
-      <div class="bg-white h-30 w-full justify-center">
-        <button (click)="expand()" class="inline-flex w-full h-full">
+    <div class="items-center h-16 px-4 justify-start">
+      <div class="flex items-center justify-center">
+        <button (click)="expand()" class="inline-flex h-full items-center">
           <img
-            class="w-full object-contain object-center flex justify-center"
             src="okno_red.png"
             alt="OKNO"
+            class="h-18 w-auto object-contain transition-transform duration-300"
+            [class.rotate-180]="isExpanded()"
           />
         </button>
       </div>
+
+      <div></div>
     </div>
-    } @else {
-    <div class="w-full flex fixed bottom-0 z-50 bg-white border-t-4 border-pink-500 justify-center">
-      <div class="flex w-1/6 justify-items-center">
-        <button (click)="expand()" class="inline-flex w-full h-full">
-          <img
-            class="w-full object-contain object-center flex justify-center"
-            src="okno_red.png"
-            alt="OKNO"
-          />
-        </button>
+
+    <div
+      class="overflow-hidden transition-[max-height,opacity] duration-200 ease-in-out"
+      [class.max-h-200]="isExpanded()"
+      [class.max-h-0]="!isExpanded()"
+      [class.opacity-100]="isExpanded()"
+      [class.opacity-0]="!isExpanded()"
+    >
+      <div class="px-4 pb-4 border-t border-gray-200 pt-3">
+        <div class="text-center">
+               <div class="block font-main font-bold pt-4 border-b-4 border-pink-500 mx-4">
+                 <button
+                   routerLink="/home"
+                   class="text-black hover:text-blue-500 text-4xl hover:text-5xl hover:cursor-pointer mb-2"
+                 >
+                   ГЛАВНАЯ
+                 </button>
+                 <br />
+                 <button
+                   routerLink="/submit"
+                   class="text-black hover:text-blue-500 text-4xl hover:text-5xl hover:cursor-pointer mb-2"
+                 >
+                   SUBMITНУТЬ
+                 </button>
+                 <br />
+                 <button
+                   routerLink="/submissions"
+                   class="text-black hover:text-blue-500 text-4xl hover:text-5xl hover:cursor-pointer mb-2"
+                 >
+                   САБМИТЫ
+                 </button>
+                 <br />
+                 <button
+                   routerLink="/manifest-prelude"
+                   class="text-black hover:text-pink-500 text-4xl hover:text-5xl hover:cursor-pointer mb-2"
+                 >
+                   МАНИФЕСТ
+                 </button>
+                 <br />
+                 <button
+                   routerLink="/gamejams"
+                   class="text-black hover:text-blue-500 text-4xl hover:text-5xl hover:cursor-pointer mb-2"
+                 >
+                   ДЖЕМЫ
+                 </button>
+               </div>
+
+               <div class="mt-4 mx-4">
+                 @for (item of navigation; track $index) {
+                 <button
+                   (click)="scrollToSection(item[1])"
+                   class="font-main font-bold text-black hover:text-blue-500 text-3xl hover:text-4xl hover:cursor-pointer"
+                 >
+                   @if (item[1] == activeId()) {
+                   <div class="text-blue-500">> {{item[0]}}</div>
+                   } @else { {{item[0]}} }
+                 </button>
+                 <br />
+                 }
+               </div>
+             </div>
+        <app-okno-id-current />
       </div>
     </div>
-    }
   </div>
-</div>
+</aside>
+
+<main class="flex-1 overflow-y-auto">
+  <ng-container *ngTemplateOutlet="content" />
+</main>
 }

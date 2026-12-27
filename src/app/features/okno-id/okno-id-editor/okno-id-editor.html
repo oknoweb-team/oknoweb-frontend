@@ -1,7 +1,7 @@
 <link href="https://www.nerdfonts.com/assets/css/webfont.css" rel="stylesheet" />
 
 <app-block>
-  <form [formGroup]="form" (ngSubmit)="apply()" class="block w-full h-full font-main font-bold md:mt-4 md:mb-6">
+  <form [formGroup]="form" (ngSubmit)="apply()" class="block w-full h-full font-main font-bold md:mt-4 md:mb-6 mb-20">
     <div class="flex w-full justify-center">
       <input #fileInput type="file" accept="image/*" class="hidden" (change)="onFileSelected($event)" />
 
