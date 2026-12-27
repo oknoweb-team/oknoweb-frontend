@@ -29,6 +29,10 @@ export class OknoIdMe {
     this.document.body.classList.add('bg-[url(/spider_blue.webp)]');
     this.document.body.classList.add('bg-repeat');
 
+    this.loadMe();
+  }
+
+  private loadMe() {
     this.oknoIdService.getMe().subscribe({
       next: (oknoId: OknoId) => {
         this.Current.set(oknoId);
@@ -43,6 +47,7 @@ export class OknoIdMe {
 
   toggleEdit() {
     this.Edit.set(!this.Edit());
+    this.loadMe();
   }
   ngOnDestroy() {
     this.document.body.classList.remove('min-h-screen');
