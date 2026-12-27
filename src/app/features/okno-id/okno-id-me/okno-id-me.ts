@@ -44,4 +44,9 @@ export class OknoIdMe {
   toggleEdit() {
     this.Edit.set(!this.Edit());
   }
+  ngOnDestroy() {
+    this.document.body.classList.remove('min-h-screen');
+    this.document.body.classList.remove('bg-[url(/spider_blue.webp)]');
+    this.document.body.classList.remove('bg-repeat');
+  }
 }

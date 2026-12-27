@@ -1,4 +1,4 @@
-import { Component, inject, Input, output, signal } from '@angular/core';
+import { Component, ElementRef, inject, Input, output, signal, viewChild } from '@angular/core';
 import { OknoId, OknoIdEdit } from '../../../core/models/oknoid.models';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -39,6 +39,8 @@ export class OknoIdEditor {
   readonly quit = output<void>();
   readonly busy = signal(false);
   readonly error = signal<string | null>(null);
+
+  readonly avatarImg = viewChild<ElementRef<HTMLImageElement>>('avatarImg');
 
   readonly form = this.fb.group({
     bio: this.fb.control<string | null>(null),
@@ -98,9 +100,14 @@ export class OknoIdEditor {
         const jpegBlob = await this.recodetoJpeg(file, 512, 0.85);
 
         this.oknoIdService.uploadAvatar(jpegBlob).subscribe(() => {
-          this.avatar.set("");
-          this.avatar.set(this.oknoIdService.getAvatarLink());
-          this.avatarUpdated.set(true);
+          const img = this.avatarImg()?.nativeElement;
+          if (img) {
+            const src = this.avatarImg()?.nativeElement.getAttribute('src');
+            if (!src) return;
+
+            img.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+            img.src = src;
+          }
         });
       } catch (e) {
         this.error.set(e instanceof Error ? e.message : 'Failed to process image');

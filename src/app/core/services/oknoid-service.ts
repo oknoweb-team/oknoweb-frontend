@@ -20,7 +20,7 @@ export class OknoIdService {
   }
 
   getOknoID(id: string) {
-    return this.http.get<OknoId>(this.apiUrl + `/users/${id}`);
+    return this.http.get<OknoId>(this.apiUrl + `/user/${id}`);
   }
 
   getMe(): Observable<OknoId> {
