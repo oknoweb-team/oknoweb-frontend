@@ -4,7 +4,7 @@ export interface SubmitPayload {
   link: string;
   additionalInfo: string;
   tags: string[];
-  token: string;
+  token: string | null;
 }
 
 export interface SubmissionEditPayload {
