@@ -10,7 +10,6 @@ import { isPlatformBrowser } from '@angular/common';
   template: ``,
 })
 export class ImageComponent implements OnDestroy {
-  private readonly overlay = inject(Overlay);
   private overlayRef: OverlayRef | null = null;
   private readonly platformId = inject(PLATFORM_ID);
   private readonly injector = inject(Injector);
@@ -29,7 +28,7 @@ export class ImageComponent implements OnDestroy {
     });
 
     const ref = this.overlayRef.attach(
-      new ComponentPortal(ImageLightboxContentComponent)
+      new ComponentPortal(ImageLightboxContentComponent, null, this.injector)
     );
     ref.setInput('src', src);
     ref.setInput('alt', alt);

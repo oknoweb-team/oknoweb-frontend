@@ -49,14 +49,20 @@
         <br />
   </app-block>
 
-  <div class="border-double border-8 border-pink-400 px-4">
-    <app-submissions-list
-      [submissions]="submissions()"
-      (showcaseChanged)="updateNavigation($event)"
-      label="label"
-      label="reviewed"
-      class="w-full"
-      ></app-submissions-list>
-  </div>
+  @if (loadingSubmissions())
+  {
+    <div class="font-main font-bold text-4xl text-blue-500"> loading submissions....</div>
+  }
+  @else {
+    <div class="border-double border-8 border-pink-400 px-4">
+      <app-submissions-list
+        [submissions]="submissions()"
+        (showcaseChanged)="updateNavigation($event)"
+        label="label"
+        label="reviewed"
+        class="w-full"
+        ></app-submissions-list>
+    </div>
+  }
   </div>
 </app-sidebar>

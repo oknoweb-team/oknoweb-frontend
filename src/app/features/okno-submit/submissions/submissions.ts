@@ -26,6 +26,8 @@ export class Submissions {
   private _submissions = signal<SubmitInfo[]>([]);
   readonly submissions = this._submissions.asReadonly();
 
+  readonly loadingSubmissions = signal(true);
+
   public pending: boolean = true;
 
   private submitService = inject(SubmitService);
@@ -47,7 +49,7 @@ export class Submissions {
 
     this.seo.set({title: "OKNOWEB // SUBMIT", description: "-SUBMISSIONS PAGE-"});
 
-    this.submitService.getSubmissions().subscribe((s) => this._submissions.set(s));
+    this.submitService.getSubmissions().subscribe((s) => { this._submissions.set(s); this.loadingSubmissions.set(false) });
   }
 
   ngOnDestroy() {

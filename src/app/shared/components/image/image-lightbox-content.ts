@@ -29,9 +29,4 @@ export class ImageLightboxContentComponent {
   readonly src = input<string>('');
   readonly alt = input<string>('image');
   readonly closed = output<void>();
-
-  @HostListener('document:keydown.escape')
-    onEscape(): void {
-      this.closed.emit();
-    }
 }
