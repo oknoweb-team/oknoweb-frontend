@@ -3,11 +3,10 @@ import { Resolve, ActivatedRouteSnapshot } from '@angular/router';
 import { catchError, Observable, of, tap } from 'rxjs';
 import { SeoService } from '../../../core/services/seo-service';
 import { SubmitService } from '../../../core/services/submit-service';
-import { Submission } from '../submission/submission';
 import { SubmitInfo } from '../../../core/models/submit.model';
 
 @Injectable({ providedIn: 'root' })
-export class OknoIdResolver implements Resolve<SubmitInfo | undefined> {
+export class SubmissionResolver implements Resolve<SubmitInfo | undefined> {
   private seo = inject(SeoService);
   private submitService = inject(SubmitService);
 

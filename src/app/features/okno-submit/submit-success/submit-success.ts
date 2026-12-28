@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Button } from '../../../shared/components/button/button';
 import { Block } from '../../../shared/components/block/block';
 import { SubmitService } from '../../../core/services/submit-service';
+import { SeoService } from '../../../core/services/seo-service';
 
 @Component({
   selector: 'app-submit-success',
@@ -12,8 +13,10 @@ import { SubmitService } from '../../../core/services/submit-service';
 })
 export class SubmitSuccess {
   public id: string = 'invalid';
+
   private submitService = inject(SubmitService);
   private router = inject(Router);
+  private seo    = inject(SeoService);
 
   constructor(private route: ActivatedRoute, @Inject(DOCUMENT) private document: Document) {
     this.route.params.subscribe((params) => {
@@ -41,6 +44,8 @@ export class SubmitSuccess {
     this.document.body.classList.add('min-h-screen');
     this.document.body.classList.add('bg-[url(/bgmeltedpink.png)]');
     this.document.body.classList.add('bg-repeat');
+
+    this.seo.set({title: "Submission Was Sent!", description: ""});
   }
 
   ngOnDestroy() {

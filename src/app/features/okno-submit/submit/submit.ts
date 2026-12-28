@@ -9,6 +9,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { SubmitPayload, TagInfo } from '../../../core/models/submit.model';
 import { Button } from '../../../shared/components/button/button';
 import { Sidebar } from '../../../shared/components/sidebar/sidebar';
+import { SeoService } from '../../../core/services/seo-service';
 
 export const tagsResolver: ResolveFn<TagInfo[]> = (
   route: ActivatedRouteSnapshot,
@@ -30,8 +31,9 @@ export interface TagsRouteData
 })
 export class Submit {
   private router = inject(Router);
+  private route  = inject(ActivatedRoute);
+  private seo    = inject(SeoService);
 
-  private route = inject(ActivatedRoute);
   private data = toSignal(this.route.data) as Signal<TagsRouteData>;
 
   name = new FormControl('');
@@ -49,6 +51,8 @@ export class Submit {
     this.document.body.classList.add('min-h-screen');
     this.document.body.classList.add('bg-[url(/bg.png)]');
     this.document.body.classList.add('bg-repeat');
+
+    this.seo.set({title: "Okno Submit Form", description: "* SUBMIT FORM PAGE *"});
   }
 
   ngOnDestroy() {

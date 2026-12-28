@@ -6,6 +6,7 @@ import { SubmitService } from '../../core/services/submit-service';
 import { SubmitInfo } from '../../core/models/submit.model';
 import { SubmissionsLine } from '../okno-submit/submissions-line/submissions-line';
 import { Sidebar } from '../../shared/components/sidebar/sidebar';
+import { SeoService } from '../../core/services/seo-service';
 
 @Component({
   selector: 'app-home',
@@ -18,9 +19,13 @@ export class Home {
   submissionsLine = signal<SubmitInfo[]>([]);
 
   private submitService = inject(SubmitService);
+  private seo = inject(SeoService);
 
   constructor(@Inject(DOCUMENT) private document: Document) {}
+
   ngOnInit() {
+    this.seo.set({title: "Home", description: "-OKNOWEB HOME PAGE-"});
+
     this.document.body.classList.add('min-h-screen');
     this.document.body.classList.add('bg-[url(/bg.png)]');
     this.document.body.classList.add('bg-repeat');

@@ -7,6 +7,7 @@ import type { SubmitInfo } from '../../../core/models/submit.model';
 import { SubmissionsList } from '../submissions-list/submissions-list';
 import { SubmitService } from '../../../core/services/submit-service';
 import { Sidebar } from '../../../shared/components/sidebar/sidebar';
+import { SeoService } from '../../../core/services/seo-service';
 
 export enum SortingType {
   OldNew,
@@ -28,6 +29,7 @@ export class Submissions {
   public pending: boolean = true;
 
   private submitService = inject(SubmitService);
+  private seo = inject(SeoService);
 
   openPending() {
     this.pending = true;
@@ -42,6 +44,8 @@ export class Submissions {
     this.document.body.classList.add('min-h-screen');
     this.document.body.classList.add('bg-[url(/bgmelted.png)]');
     this.document.body.classList.add('bg-repeat');
+
+    this.seo.set({title: "Submissions", description: "-SUBMISSIONS PAGE-"});
 
     this.submitService.getSubmissions().subscribe((s) => this._submissions.set(s));
   }

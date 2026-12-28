@@ -5,6 +5,7 @@ import { Block } from '../../shared/components/block/block';
 import { Button } from '../../shared/components/button/button';
 import { Sidebar } from '../../shared/components/sidebar/sidebar';
 import { Subject } from "rxjs";
+import { SeoService } from '../../core/services/seo-service';
 
 @Component({
   selector: 'app-gamejams-page',
@@ -22,6 +23,7 @@ export class GamejamsPage {
   public readonly navigationUpdated = new Subject<void>();
 
   private readonly gamejamsService = inject(GameJamsService);
+  private seo = inject(SeoService);
 
   constructor(@Inject(DOCUMENT) private document: Document) {}
 
@@ -29,6 +31,8 @@ export class GamejamsPage {
     this.document.body.classList.add('min-h-screen');
     this.document.body.classList.add('bg-[url(/bg.png)]');
     this.document.body.classList.add('bg-repeat');
+
+    this.seo.set({ title: "Okno Game Jams", description: "- OKNO GAME JAMS PAGE -" })
 
     this.isLoading = true;
     this.gamejamsService.getGameJams().subscribe(jams => {
