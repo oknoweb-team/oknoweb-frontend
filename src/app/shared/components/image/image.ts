@@ -1,7 +1,8 @@
-import { Component, inject, OnDestroy } from '@angular/core';
+import { Component, inject, Injector, OnDestroy, PLATFORM_ID } from '@angular/core';
 import { Overlay, OverlayRef } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
 import { ImageLightboxContentComponent } from './image-lightbox-content';
+import { isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'app-image',
@@ -11,15 +12,18 @@ import { ImageLightboxContentComponent } from './image-lightbox-content';
 export class ImageComponent implements OnDestroy {
   private readonly overlay = inject(Overlay);
   private overlayRef: OverlayRef | null = null;
+  private readonly platformId = inject(PLATFORM_ID);
+  private readonly injector = inject(Injector);
 
   show(src: string, alt = 'image'): void {
-    this.close(); // dispose any existing overlay
+    if (!isPlatformBrowser(this.platformId)) return;
 
-    this.overlayRef = this.overlay.create({
+    const overlay = this.injector.get(Overlay);
+    this.overlayRef = overlay.create({
       hasBackdrop: true,
-      backdropClass: 'bg-black/60',
-      positionStrategy: this.overlay.position().global(),
-      scrollStrategy: this.overlay.scrollStrategies.block(),
+      backdropClass: 'bg-black/90',
+      positionStrategy: overlay.position().global(),
+      scrollStrategy: overlay.scrollStrategies.block(),
     });
 
     const ref = this.overlayRef.attach(
@@ -37,7 +41,6 @@ export class ImageComponent implements OnDestroy {
   close(): void {
     this.overlayRef?.dispose();
     this.overlayRef = null;
-    document.body.style.overflow = '';
   }
 
   ngOnDestroy(): void {
