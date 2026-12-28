@@ -40,17 +40,17 @@
     </div>
 
     @if (screenshots().length > 0) {
-      <div class="w-full border-blue-500 border-t-2 mb-4">
-        <div class="font-main font-bold text-2xl text-blue-500">
-          screenshots
+      <div class="w-full border-blue-600 border-t-2 mb-4">
+        <div class="font-main font-bold text-2xl text-blue-600">
+          > screenshots
         </div>
-        <div class="flex">
+        <div class="flex flex-wrap">
           @for (screenshot of screenshots(); track $index) {
             <div class="mr-2">
               <img
                 [src]="screenshot"
                 alt="loading..."
-                class="object-cover mt-2 mb-2 border-2 border-blue-700 w-full h-full font-main font-bold text-center"
+                class="object-cover mt-2 mb-2 border-2 border-blue-700 h-20 md:h-40 w-auto font-main font-bold text-center"
                 (click)="image.show(screenshot)"
               >
             </div>
