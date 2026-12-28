@@ -1,13 +1,11 @@
-<div class="flex items-center h-screen w-full">
+<app-sidebar [navigation]="[]">
+<div class="md:px-10 flex items-center h-screen w-full">
   <app-block class="w-full">
     @if (submission()) {
-      <app-submission [submission]="submission()!"></app-submission>
+      <app-submission [submission]="submission()!" class="p-3"></app-submission>
     } @else {
       <div class="text-center font-main text-3xl text-blue-600 py-10">Загрузка...</div>
     }
-
-    <div class="flex justify-center w-full pt-3 pb-3">
-      <app-button routeLink="/home" preset="full bluealt2 t3" class="w-full"> Обратно </app-button>
-    </div>
   </app-block>
 </div>
+</app-sidebar>

@@ -6,10 +6,11 @@ import { SubmitInfo } from '../../../core/models/submit.model';
 import { Block } from '../../../shared/components/block/block';
 import { Button } from '../../../shared/components/button/button';
 import { Submission } from '../submission/submission';
+import { Sidebar } from '../../../shared/components/sidebar/sidebar';
 
 @Component({
   selector: 'app-submission-page',
-  imports: [Block, Button, Submission],
+  imports: [Block, Button, Submission, Sidebar],
   templateUrl: './submission-page.html',
 })
 export class SubmissionPage {
