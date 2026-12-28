@@ -19,7 +19,7 @@ import { OknoIdCurrent } from '../../../features/okno-id/okno-id-current/okno-id
       `]
 })
 export class Sidebar {
-  @Input("navigation") public navigation!: [string, string][];
+  @Input("navigation") public navigation: [string, string][] = [];
 
   public isHorizontal = signal(true);
   public isExpanded = signal(false);
