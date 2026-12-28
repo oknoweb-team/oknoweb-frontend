@@ -2,10 +2,6 @@ import { RenderMode, type ServerRoute } from '@angular/ssr';
 
 export const serverRoutes: ServerRoute[] = [
   {
-    path: 'submissions',
-    renderMode: RenderMode.Server,
-  },
-  {
     path: 'submissions/:id',
     renderMode: RenderMode.Server,
   },
