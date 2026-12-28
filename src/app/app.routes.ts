@@ -19,6 +19,7 @@ import { OknoIdLogin } from './features/okno-id/okno-id-login/okno-id-login';
 import { OknoIdMe } from './features/okno-id/okno-id-me/okno-id-me';
 import { PanelOknoIdEditRequests } from './features/panel/panel-okno-id-edit-requests/panel-okno-id-edit-requests';
 import { OknoIdPage } from './features/okno-id/okno-id-page/okno-id-page';
+import { OknoIdResolver } from './features/okno-id/okno-id-page/okno-id-resolver';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -34,6 +35,7 @@ export const routes: Routes = [
   {
     path: 'users/:id',
     component: OknoIdPage,
+    resolve: { seo: OknoIdResolver }
   },
   {
     path: 'submit',

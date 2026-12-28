@@ -20,11 +20,11 @@ export class OknoIdService {
   }
 
   getOknoID(id: string) {
-    return this.http.get<OknoId>(this.apiUrl + `/user/${id}`);
+    return this.http.get<OknoId>(this.apiUrl + `/user/${id}`, { transferCache: false });
   }
 
   getMe(): Observable<OknoId> {
-    return this.http.get<OknoId>(this.apiUrl + `/me`);
+    return this.http.get<OknoId>(this.apiUrl + `/me`, { transferCache: false });
   }
 
   getAvatarLink() : string{
