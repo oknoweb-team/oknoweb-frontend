@@ -41,8 +41,6 @@ export class Submission {
   }
 
   ngOnInit() {
-    console.log(this.submission.name)
-    console.log(this.submission.screenshotsCount)
     for (let i = 0; i < this.submission.screenshotsCount; i++) {
       this.screenshots.push(`https://oknoweb.ru/api/v2/submissions/${this.submission.id}/screenshoots/${i}`)
     }
