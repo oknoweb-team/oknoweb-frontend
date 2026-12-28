@@ -9,6 +9,7 @@ import { Router } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { OknoId } from '../../../core/models/oknoid.models';
 import { HttpErrorResponse } from '@angular/common/http';
+import { SeoService } from '../../../core/services/seo-service';
 
 @Component({
   selector: 'app-okno-id-login',
@@ -17,8 +18,9 @@ import { HttpErrorResponse } from '@angular/common/http';
   styleUrl: './okno-id-login.css',
 })
 export class OknoIdLogin {
-  private oknoIdService = inject(OknoIdService);
+  private oknoIdService  = inject(OknoIdService);
   private router: Router = inject(Router);
+  protected seoService   = inject(SeoService);
 
   public token = '';
   public isLoading = false;
@@ -33,6 +35,8 @@ export class OknoIdLogin {
   }
 
   onLogin() {
+    this.seoService.set({title:"OKNOWEB // LOGIN", description: "LOG INTO YOUR OKNO_ID HERE"})
+
     this.isLoading = true;
     this.oknoIdService.login(this.token).subscribe({
       next: () => {
