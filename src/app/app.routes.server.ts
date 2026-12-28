@@ -10,6 +10,10 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Server,
   },
   {
+    path: 'users/:id',
+    renderMode: RenderMode.Server,
+  },
+  {
     path: 'submit/success/:id',
     renderMode: RenderMode.Server,
   },

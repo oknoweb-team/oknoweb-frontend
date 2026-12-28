@@ -13,10 +13,11 @@ export class OknoIdResolver implements Resolve<OknoId | undefined> {
   resolve(route: ActivatedRouteSnapshot): Observable<OknoId | undefined> {
     return this.oknoIdService.getMe().pipe(
       tap(data => {
-        const title = `Okno ID #${data.id} ${data.username || data.first_name}`;
+        const title = `OKNO_ID_#${data.id} | ${data.username ?? data.first_name}`;
         const avatar = `https://oknoweb.ru/api/v2/user/${data.id}/avatar`;
         this.seo.set({
-          title: `OKNO_ID_#${data.id} | ${data.username ?? data.first_name}`,
+          title: title,
+          description: data.bio || "",
           image: avatar,
         })}),
       catchError(() => of(undefined))
