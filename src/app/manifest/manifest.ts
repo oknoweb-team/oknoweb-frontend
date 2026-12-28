@@ -1,7 +1,8 @@
-import { Component, DOCUMENT, Inject } from '@angular/core';
+import { Component, DOCUMENT, inject, Inject } from '@angular/core';
 import { Block } from '../shared/components/block/block';
 import { RouterLink } from '@angular/router';
 import { Sidebar } from '../shared/components/sidebar/sidebar';
+import { SeoService } from '../core/services/seo-service';
 
 @Component({
   selector: 'app-manifest',
@@ -17,8 +18,12 @@ export class Manifest {
     ["ЦЕЛИ", "goals"],
   ]
 
+  private seo = inject(SeoService);
+
   constructor(@Inject(DOCUMENT) private document: Document) { }
   ngOnInit() {
+    this.seo.set({title: "OKNOWEB // МАНИФЕСТ", description: "-МАНИФЕСТ OKNO-"});
+
     this.document.body.classList.add('min-h-screen');
     this.document.body.classList.add('bg-[url(/spider.png)]');
     this.document.body.classList.add('bg-repeat');

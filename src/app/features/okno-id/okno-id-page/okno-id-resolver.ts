@@ -14,7 +14,7 @@ export class OknoIdResolver implements Resolve<OknoId | undefined> {
     const id = route.paramMap.get('id');
     return this.oknoIdService.getOknoID(id!).pipe(
       tap(data => {
-        const title = `OKNO_ID_#${data.id} | ${data.username ?? data.first_name}`;
+        const title = `OKNOWEB // OKNO_ID ${data.username ?? data.first_name}`;
         const avatar = `https://oknoweb.ru/api/v2/user/${data.id}/avatar`;
         this.seo.set({
           title: title,

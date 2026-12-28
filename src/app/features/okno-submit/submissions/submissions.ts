@@ -45,7 +45,7 @@ export class Submissions {
     this.document.body.classList.add('bg-[url(/bgmelted.png)]');
     this.document.body.classList.add('bg-repeat');
 
-    this.seo.set({title: "Submissions", description: "-SUBMISSIONS PAGE-"});
+    this.seo.set({title: "OKNOWEB // SUBMIT", description: "-SUBMISSIONS PAGE-"});
 
     this.submitService.getSubmissions().subscribe((s) => this._submissions.set(s));
   }

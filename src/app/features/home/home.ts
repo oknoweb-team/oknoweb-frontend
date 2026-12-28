@@ -24,7 +24,7 @@ export class Home {
   constructor(@Inject(DOCUMENT) private document: Document) {}
 
   ngOnInit() {
-    this.seo.set({title: "Home", description: "-OKNOWEB HOME PAGE-"});
+    this.seo.set({title: "OKNOWEB // HOME", description: "-OKNOWEB HOME PAGE-"});
 
     this.document.body.classList.add('min-h-screen');
     this.document.body.classList.add('bg-[url(/bg.png)]');

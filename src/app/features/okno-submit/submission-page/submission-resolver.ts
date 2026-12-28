@@ -14,7 +14,7 @@ export class SubmissionResolver implements Resolve<SubmitInfo | undefined> {
     const id = route.paramMap.get('id');
     return this.submitService.getSubmission(id!).pipe(
       tap(data => {
-        const title = `Submission #${data.id} | ${data.name}`;
+        const title = `OKNOWEB // SUBMIT ${data.name}`;
         const avatar = `https://oknoweb.ru/api/submissions/${data.id}/cover_horizontal`;
 
         this.seo.set({

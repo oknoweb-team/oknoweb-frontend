@@ -32,7 +32,7 @@ export class GamejamsPage {
     this.document.body.classList.add('bg-[url(/bg.png)]');
     this.document.body.classList.add('bg-repeat');
 
-    this.seo.set({ title: "Okno Game Jams", description: "- OKNO GAME JAMS PAGE -" })
+    this.seo.set({ title: "OKNOWEB // JAMS", description: "- OKNO GAME JAMS PAGE -" })
 
     this.isLoading = true;
     this.gamejamsService.getGameJams().subscribe(jams => {

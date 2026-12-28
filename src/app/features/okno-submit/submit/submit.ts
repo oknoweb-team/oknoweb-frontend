@@ -52,7 +52,7 @@ export class Submit {
     this.document.body.classList.add('bg-[url(/bg.png)]');
     this.document.body.classList.add('bg-repeat');
 
-    this.seo.set({title: "Okno Submit Form", description: "* SUBMIT FORM PAGE *"});
+    this.seo.set({title: "OKNOWEB // SUBMIT FORM", description: "* OKNO SUBMIT FORM PAGE *"});
   }
 
   ngOnDestroy() {
