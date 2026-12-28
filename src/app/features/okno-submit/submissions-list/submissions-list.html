@@ -39,7 +39,6 @@
   <app-tag-selector [includePanelOnly] ="true" (tagsChanged)="selectedTagsChanged($event)"></app-tag-selector>
 </app-block>
 
-<div class="md:px-[4vw]">
   @for (item of this.filteredSubmissions; track item.id; let i = $index) {
     @if (i >= (this.currentTab-1) * this.currentShowcaseSize &&
         i < (this.currentTab) * this.currentShowcaseSize)
@@ -49,7 +48,6 @@
       </div>
     }
   }
-</div>
 
 <div class="center-wrap flex flex-col items-center justify-center">
   @if (currentShowcaseSize != submissions.length){
