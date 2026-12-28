@@ -11,7 +11,8 @@ export class OknoIdResolver implements Resolve<OknoId | undefined> {
   private oknoIdService = inject(OknoIdService);
 
   resolve(route: ActivatedRouteSnapshot): Observable<OknoId | undefined> {
-    return this.oknoIdService.getMe().pipe(
+    const id = route.paramMap.get('id');
+    return this.oknoIdService.getOknoID(id!).pipe(
       tap(data => {
         const title = `OKNO_ID_#${data.id} | ${data.username ?? data.first_name}`;
         const avatar = `https://oknoweb.ru/api/v2/user/${data.id}/avatar`;
@@ -19,8 +20,9 @@ export class OknoIdResolver implements Resolve<OknoId | undefined> {
           title: title,
           description: data.bio || "",
           image: avatar,
-        })}),
+        })
+      }),
       catchError(() => of(undefined))
     );
-  }
+  };
 }

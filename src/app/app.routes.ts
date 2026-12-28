@@ -51,6 +51,7 @@ export const routes: Routes = [
   {
     path: 'submissions/:id',
     component: SubmissionPage,
+    resolve: { seo: OknoIdResolver }
   },
   {
     path: 'submit/success/:id',
