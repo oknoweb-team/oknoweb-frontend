@@ -8,6 +8,7 @@ import { OknoIdBlock } from '../okno-id/okno-id-block';
 import { OknoIdEditor } from '../okno-id-editor/okno-id-editor';
 import { Router } from '@angular/router';
 import { OknoIdCardDownload } from '../okno-id-card-download/okno-id-card-download';
+import { SeoService } from '../../../core/services/seo-service';
 
 @Component({
   selector: 'app-okno-id-me',
@@ -23,9 +24,12 @@ export class OknoIdMe {
   private oknoIdService = inject(OknoIdService);
   private readonly router = inject(Router);
 
+  private seo = inject(SeoService);
+
   constructor(@Inject(DOCUMENT) private document: Document) {}
 
   ngOnInit() {
+    this.seo.set({title: "OKNOWEB // ME", description: "-OKNOWEB OKNO ID ME PAGE-"})
     this.document.body.classList.add('min-h-screen');
     this.document.body.classList.add('bg-[url(/spider_blue.webp)]');
     this.document.body.classList.add('bg-repeat');
