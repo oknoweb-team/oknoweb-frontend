@@ -16,9 +16,11 @@ export class ImageComponent implements OnDestroy {
   private readonly injector = inject(Injector);
 
   show(src: string, alt = 'image'): void {
-    if (!isPlatformBrowser(this.platformId)) return;
+    if (!isPlatformBrowser(this.platformId)) return;   // never run on server/hydration
 
-    const overlay = this.injector.get(Overlay);
+    const overlay = this.injector.get(Overlay);        // resolved at click time
+    this.close();
+
     this.overlayRef = overlay.create({
       hasBackdrop: true,
       backdropClass: 'bg-black/90',
@@ -31,7 +33,6 @@ export class ImageComponent implements OnDestroy {
     );
     ref.setInput('src', src);
     ref.setInput('alt', alt);
-
     ref.instance.closed.subscribe(() => this.close());
     this.overlayRef.backdropClick().subscribe(() => this.close());
 
@@ -41,6 +42,9 @@ export class ImageComponent implements OnDestroy {
   close(): void {
     this.overlayRef?.dispose();
     this.overlayRef = null;
+    if (isPlatformBrowser(this.platformId)) {
+      document.body.style.overflow = '';
+    }
   }
 
   ngOnDestroy(): void {

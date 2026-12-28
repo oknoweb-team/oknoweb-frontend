@@ -50,8 +50,11 @@
               [src]="screenshot"
               alt="loading..."
               class="object-cover mt-2 mb-2 border-2 border-blue-700 w-full h-full font-main font-bold text-center"
+              (click)="image.show(screenshot)"
             >
           </div>
         }
       </div>
     </div>
+
+    <app-image #image />
