@@ -17,7 +17,7 @@ export class Submission {
   public coverUrl = signal<string | null>(null)
   public isHorizontal = signal(true);
 
-  public screenshots:string[] = [];
+  public screenshots= signal<string[]>([]);
 
   public horizontalObservable = toObservable(this.isHorizontal);
 
@@ -41,8 +41,10 @@ export class Submission {
   }
 
   ngOnInit() {
+    let screenshots = [];
     for (let i = 0; i < this.submission.screenshotsCount; i++) {
-      this.screenshots.push(`https://oknoweb.ru/api/v2/submissions/${this.submission.id}/screenshoots/${i}`)
+      screenshots.push(`https://oknoweb.ru/api/v2/submissions/${this.submission.id}/screenshoots/${i}`)
     }
+    this.screenshots.set(screenshots);
   }
 }
