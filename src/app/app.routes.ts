@@ -27,6 +27,9 @@ export const routes: Routes = [
     component: Sidebar,
     children: [
       { path: '', redirectTo: 'home', pathMatch: 'full' },
+      { path: 'users/:id', redirectTo: 'oknoid/:id', pathMatch: 'full' },
+      { path: 'submissions/:id', redirectTo: 'submit/:id', pathMatch: 'full' },
+      { path: 'submissions', redirectTo: 'submit', pathMatch: 'full' },
       { path: 'home', component: Home },
       { path: 'manifest-prelude', component: ManifestPrelude },
       { path: 'manifest', component: Manifest },

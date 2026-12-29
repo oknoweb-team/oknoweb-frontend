@@ -16,17 +16,21 @@
         class="object-cover mt-2 mb-2 border-4 border-blue-700 w-full font-main font-bold text-center"
       />
     </div>
-    <div class="md:w-2/3 text-xl md:text-3xl text-blue-700 ml-4">
-      <div class="flex md:block">
-        <div class="mt-5 mb-2 text-5xl mr-8">
-          <i class="nf nf-fa-bolt"> </i>
-          {{rep()}}
+    <div class="md:w-2/3 text-xl md:text-3xl text-blue-700 md:ml-4">
+      <div class="flex md:block justify-center">
+        <div class="mt-4 mb-2 text-5xl mr-6">
+          <i class="nf nf-fa-bolt mr-1"> </i>{{rep()}}
         </div>
 
-        <div class="mt-5 mb-2 text-5xl">
-          <i class="nf nf-fa-heart"> </i>
-          {{respect()}}
+        <div class="mt-5 mb-2 text-5xl mr-6">
+          <i class="nf nf-fa-heart mr-2"> </i>{{respect()}}
         </div>
+
+        @if (submissions().length > 0) {
+          <div class="mt-5 mb-4 text-5xl">
+            <i class="nf nf-fa-star_of_life mr-1"></i>{{submissions().length}}
+          </div>
+        }
       </div>
 
       <hr class="border-2 border-blue-500 mt-2 mb-2">
@@ -89,15 +93,15 @@
   </div>
   @if (submissions()) {
 
-  <div class="border-t-2 border-blue-500">
-    <div class="font-main font-bold text-2xl text-blue-600 pb-4">
-      * submits
+  <div class="border-t-2 border-blue-500 justify-center md:justify-start">
+    <div class="font-main font-bold text-4xl md:text-3xl text-blue-600 pb-1 pt-1 text-center md:text-left">
+      * submits *
     </div>
-    <div class="flex flex-wrap ">
+    <div class="flex flex-wrap">
       @for (submit of submissions(); track $index) {
         <a [routerLink]="routerLink(submit.id)">
           <img [src]="submitCover(submit.id)" alt=""
-            class="border-4 border-double border-blue-500 h-40 mr-4 mb-4 hover:scale-102 active:scale-99 hover:cursor-pointer transition-transform"
+            class="border-4 border-double border-blue-500 w-full md:w-auto md:h-40 mr-4 mb-4 hover:scale-102 active:scale-99 hover:cursor-pointer transition-transform"
           >
         </a>
       }
