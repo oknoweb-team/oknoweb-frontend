@@ -22,6 +22,7 @@ export class GamejamsPage {
   private pageService = inject(PageService);
 
   ngOnInit() {
+    this.pageService.setNavigation([])
     this.pageService.setJamsPage();
 
     this.isLoading = true;

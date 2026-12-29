@@ -5,6 +5,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { OknoIdBlock } from '../okno-id/okno-id-block';
 import { Sidebar } from '../../../shared/components/sidebar/sidebar';
 import { Meta, Title } from '@angular/platform-browser';
+import { PageService } from '../../../core/services/page-service';
 
 @Component({
   selector: 'app-okno-id-page',
@@ -16,6 +17,7 @@ export class OknoIdPage {
   public readonly Current = signal<OknoId | null>(null);
 
   private oknoIdService = inject(OknoIdService);
+  private pageService = inject(PageService);
   private _route = inject(ActivatedRoute);
   private _router = inject(Router);
 
@@ -25,9 +27,7 @@ export class OknoIdPage {
   constructor(@Inject(DOCUMENT) private document: Document) {}
 
   ngOnInit() {
-    this.document.body.classList.add('min-h-screen');
-    this.document.body.classList.add('bg-[url(/spider_blue.webp)]');
-    this.document.body.classList.add('bg-repeat');
+    this.pageService.setNavigation([]);
 
     this._route.params.subscribe((params) => {
       const providedID: string = params['id'];

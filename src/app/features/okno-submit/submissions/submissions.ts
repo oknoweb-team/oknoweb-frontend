@@ -42,6 +42,7 @@ export class Submissions {
 
   ngOnInit() {
     this.pageService.setSubmit();
+    this.pageService.setNavigation([])
     this.submitService.getSubmissions().subscribe((s) => { this._submissions.set(s); this.loadingSubmissions.set(false) });
   }
 

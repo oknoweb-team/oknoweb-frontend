@@ -51,6 +51,7 @@ export class Submit {
 
   ngOnInit() {
     this.pageService.setSubmitForm();
+    this.pageService.setNavigation([])
   }
 
   onTagsChanged(tags: string[]):void {

@@ -24,6 +24,7 @@ export class OknoIdLogin {
   public error = signal('');
 
   ngOnInit() {
+    this.pageService.setNavigation([]);
     this.pageService.setLogin()
   }
 

@@ -4,14 +4,30 @@ import { SeoService } from "./seo-service";
 import { OknoId } from "../models/oknoid.models";
 import { SubmitInfo } from "../models/submit.model";
 
+export enum Pages {
+  Home = "home",
+  SubmitForm = "submitForm",
+  Submit = "submit",
+  Manifest = "manifest",
+  Jams = "jams",
+  Panel = "panel",
+  Me = "me",
+  OknoId = "oknoId",
+  Login = "login"
+}
+
 @Injectable({ providedIn: 'root' })
 export class PageService {
   private router: Router  = inject(Router);
   private seo: SeoService = inject(SeoService);
 
   private currentBackground = "";
+
   private _navigation = signal<[string, string][]>([]);
   public navigation = this._navigation.asReadonly()
+
+  private _page = signal<Pages>(Pages.Home);
+  public page = this._page.asReadonly();
 
   private readonly bgMain       = "bg.webp";
   private readonly bgSpider     = "spider.webp";
@@ -59,12 +75,14 @@ export class PageService {
 
   setJamsPage() {
     this.setBackgroundSpiderBlue()
+    this._page.set(Pages.Home)
     this.seo.set({ title: "OKNOWEB // JAMS", description: "- OKNO GAME JAMS PAGE -" })
   }
 
   setOknoIdMe() {
-    this.seo.set({title: "OKNOWEB // ME", description: "- YOUR OKNO_ID -"});
     this.setBackgroundSpiderBlue();
+    this.seo.set({title: "OKNOWEB // ME", description: "- YOUR OKNO_ID -"});
+    this._page.set(Pages.Me)
   }
 
   setOknoIdPage(oknoId: OknoId) {
@@ -76,49 +94,58 @@ export class PageService {
       description: oknoId.bio || "",
       image: avatar,
     })
+
+    this._page.set(Pages.OknoId)
   }
 
   setSubmitPage(submitInfo: SubmitInfo) {
     const title = `OKNOWEB // ${submitInfo.name}`;
     const avatar = `https://oknoweb.ru/api/submissions/${submitInfo.id}/cover_horizontal`;
 
-    this.router.navigate([`/submit/${submitInfo.id}`]);
     this.seo.set({title: title, description: submitInfo.additionalInfo, image: avatar});
+    this._page.set(Pages.Submit)
   }
 
   setHome() {
-    this.seo.set({title: "OKNOWEB // HOME", description: "-OKNOWEB HOME PAGE-"});
     this.setBackgroundMain();
+    this.seo.set({title: "OKNOWEB // HOME", description: "-OKNOWEB HOME PAGE-"});
+    this._page.set(Pages.Home)
   }
 
   setSubmit() {
     this.setBackgroundSpider();
     this.seo.set({title: "OKNOWEB // SUBMIT", description: "-SUBMISSIONS PAGE-"});
+    this._page.set(Pages.Submit)
   }
 
   setSubmitForm() {
     this.router.navigate(['/submit/form']);
     this.seo.set({title: "OKNOWEB // SUBMIT FORM", description: "* OKNO SUBMIT FORM PAGE *"});
+    this._page.set(Pages.SubmitForm)
   }
 
   setManifestPrelude() {
     this.setBackgroundSpider();
     this.seo.set({title: "OKNOWEB // МАНИФЕСТ // ПРЕЛЮДИЯ", description: "-ПРЕЛЮДИЯ К МАНИФЕСТУ OKNO-"});
+    this._page.set(Pages.Manifest)
   }
 
   setManifest() {
     this.setBackgroundSpider();
     this.seo.set({title: "OKNOWEB // МАНИФЕСТ", description: "-МАНИФЕСТ OKNO-"});
+    this._page.set(Pages.Manifest)
   }
 
   setMe() {
     this.setBackgroundSpiderBlue();
     this.seo.set({title: "OKNOWEB // ME", description: "-OKNOWEB OKNO ID ME PAGE-"})
+    this._page.set(Pages.Me)
   }
 
   setLogin() {
     this.setBackgroundSpider();
     this.seo.set({title:"OKNOWEB // LOGIN", description: "LOG INTO YOUR OKNO_ID HERE"})
+    this._page.set(Pages.Login)
   }
 
   setBackgroundMain() {

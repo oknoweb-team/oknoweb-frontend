@@ -24,6 +24,7 @@ export class OknoIdMe {
   private pageService = inject(PageService);
 
   ngOnInit() {
+    this.pageService.setNavigation([]);
     this.pageService.setOknoIdMe();
     this.loadMe();
   }

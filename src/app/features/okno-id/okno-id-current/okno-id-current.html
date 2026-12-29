@@ -22,6 +22,7 @@
       rel="noopener noreferrer"
     >
       <hr class="border-blue-700" />
+
       <img
         [src]="avatar()"
         alt="loading..."
@@ -31,6 +32,9 @@
         <span
           class="inline-block  hover:text-blue-400"
           >
+            @if (opened()) {
+              >
+            }
             OKNO_ID:
             <br>
             <span>

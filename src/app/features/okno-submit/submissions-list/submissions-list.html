@@ -39,15 +39,15 @@
   <app-tag-selector [includePanelOnly] ="true" (tagsChanged)="selectedTagsChanged($event)"></app-tag-selector>
 </app-block>
 
-  @for (item of this.filteredSubmissions; track item.id; let i = $index) {
-    @if (i >= (this.currentTab-1) * this.currentShowcaseSize &&
-        i < (this.currentTab) * this.currentShowcaseSize)
-    {
-      <div class="w-full">
-        <app-submit-card [submitInfo]="item" class="w-full items-center justify-center" />
-      </div>
-    }
+@for (item of this.filteredSubmissions; track item.id; let i = $index) {
+  @if (i >= (this.currentTab-1) * this.currentShowcaseSize &&
+      i < (this.currentTab) * this.currentShowcaseSize)
+  {
+    <div class="w-full">
+      <app-submit-card [submitInfo]="item" class="w-full items-center justify-center" />
+    </div>
   }
+}
 
 <div class="center-wrap flex flex-col items-center justify-center">
   @if (currentShowcaseSize != submissions.length){
