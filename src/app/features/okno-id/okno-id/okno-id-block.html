@@ -95,7 +95,7 @@
     </div>
     <div class="flex flex-wrap ">
       @for (submit of submissions(); track $index) {
-        <a [href]="'https://oknoweb.ru/submit/'+submit.id">
+        <a [routerLink]="routerLink(submit.id)">
           <img [src]="submitCover(submit.id)" alt=""
             class="border-4 border-double border-blue-500 h-40 mr-4 mb-4 hover:scale-102 active:scale-99 hover:cursor-pointer transition-transform"
           >

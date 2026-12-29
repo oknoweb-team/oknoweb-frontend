@@ -6,10 +6,11 @@ import { HttpClient } from '@angular/common/http';
 import { SubmitInfo } from '../../../core/models/submit.model';
 import { SubmitService } from '../../../core/services/submit-service';
 import { Button } from '../../../shared/components/button/button';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-okno-id-block',
-  imports: [Block, Button],
+  imports: [Block, Button, RouterLink],
   templateUrl: './okno-id-block.html',
   styleUrl: './okno-id-block.css',
 })
@@ -96,5 +97,8 @@ export class OknoIdBlock {
 
   submitCover(id:string) {
     return this.submitService.getSubmissionHorizontalCover(id);
+  }
+  routerLink(id: string) {
+    return ["/submit/"+id]
   }
 }
