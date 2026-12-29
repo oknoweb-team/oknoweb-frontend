@@ -6,7 +6,7 @@ import { SubmitService } from '../../core/services/submit-service';
 import { SubmitInfo } from '../../core/models/submit.model';
 import { SubmissionsLine } from '../okno-submit/submissions-line/submissions-line';
 import { Sidebar } from '../../shared/components/sidebar/sidebar';
-import { SeoService } from '../../core/services/seo-service';
+import { PageService } from '../../core/services/page-service';
 
 @Component({
   selector: 'app-home',
@@ -19,16 +19,11 @@ export class Home {
   submissionsLine = signal<SubmitInfo[]>([]);
 
   private submitService = inject(SubmitService);
-  private seo = inject(SeoService);
-
-  constructor(@Inject(DOCUMENT) private document: Document) {}
+  private pageService = inject(PageService);
 
   ngOnInit() {
-    this.seo.set({title: "OKNOWEB // HOME", description: "-OKNOWEB HOME PAGE-"});
-
-    this.document.body.classList.add('min-h-screen');
-    this.document.body.classList.add('bg-[url(/bg.png)]');
-    this.document.body.classList.add('bg-repeat');
+    this.pageService.setHome();
+    this.pageService.setNavigation(this.navigation);
 
     this.submitService.getSubmissions().subscribe(subs => {
       const sorted = [...subs].sort((a, b) => {
@@ -41,9 +36,19 @@ export class Home {
     });
   }
 
-  ngOnDestroy() {
-    this.document.body.classList.remove('min-h-screen');
-    this.document.body.classList.remove('bg-[url(/bg.png)]');
-    this.document.body.classList.remove('bg-repeat');
+  manifest() {
+    this.pageService.switchToManifestPrelude()
+  }
+
+  submitForm() {
+    this.pageService.switchToSubmitForm()
+  }
+
+  submit() {
+    this.pageService.switchToSubmit()
+  }
+
+  jams() {
+    this.pageService.switchToJams()
   }
 }

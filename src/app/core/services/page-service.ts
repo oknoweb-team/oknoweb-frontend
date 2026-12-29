@@ -1,0 +1,145 @@
+import { DOCUMENT, Inject, inject, Injectable, signal } from "@angular/core";
+import { Router } from "@angular/router";
+import { SeoService } from "./seo-service";
+import { OknoId } from "../models/oknoid.models";
+import { SubmitInfo } from "../models/submit.model";
+
+@Injectable({ providedIn: 'root' })
+export class PageService {
+  private router: Router  = inject(Router);
+  private seo: SeoService = inject(SeoService);
+
+  private currentBackground = "";
+  private _navigation = signal<[string, string][]>([]);
+  public navigation = this._navigation.asReadonly()
+
+  private readonly bgMain       = "bg.webp";
+  private readonly bgSpider     = "spider.webp";
+  private readonly bgSpiderBlue = "spider_blue.webp";
+  private readonly bgMelted     = "bgmelted.webp";
+  private readonly bgMeltedPink = "bgmeltedpink.webp";
+
+  constructor(@Inject(DOCUMENT) private document: Document) { }
+
+  setNavigation(navigation: [string, string][]) {
+    this._navigation.set(navigation)
+  }
+
+  swtichToOknoId(id: number) {
+    this.router.navigate([`/oknoid/${id}`]);
+  }
+
+  switchToHome() {
+    this.router.navigate([`/home`]);
+  }
+
+  switchToManifestPrelude() {
+    this.router.navigate([`/manifest-prelude`]);
+  }
+
+  switchToManifest() {
+    this.router.navigate([`/manifest`]);
+  }
+
+  switchToSubmit() {
+    this.router.navigate([`/submit`]);
+  }
+
+  switchSubmitPage(id: number) {
+    this.router.navigate([`/submit/${id}`]);
+  }
+
+  switchToSubmitForm() {
+    this.router.navigate([`/submit/form`]);
+  }
+
+  switchToJams() {
+    this.router.navigate([`/jams`]);
+  }
+
+  setJamsPage() {
+    this.setBackgroundSpiderBlue()
+    this.seo.set({ title: "OKNOWEB // JAMS", description: "- OKNO GAME JAMS PAGE -" })
+  }
+
+  setOknoIdMe() {
+    this.seo.set({title: "OKNOWEB // ME", description: "- YOUR OKNO_ID -"});
+    this.setBackgroundSpiderBlue();
+  }
+
+  setOknoIdPage(oknoId: OknoId) {
+    const title = `OKNOWEB // OKNO_ID ${oknoId.username ?? oknoId.first_name}`;
+    const avatar = `https://oknoweb.ru/api/v2/user/${oknoId.id}/avatar`;
+
+    this.seo.set({
+      title: title,
+      description: oknoId.bio || "",
+      image: avatar,
+    })
+  }
+
+  setSubmitPage(submitInfo: SubmitInfo) {
+    const title = `OKNOWEB // ${submitInfo.name}`;
+    const avatar = `https://oknoweb.ru/api/submissions/${submitInfo.id}/cover_horizontal`;
+
+    this.router.navigate([`/submit/${submitInfo.id}`]);
+    this.seo.set({title: title, description: submitInfo.additionalInfo, image: avatar});
+  }
+
+  setHome() {
+    this.seo.set({title: "OKNOWEB // HOME", description: "-OKNOWEB HOME PAGE-"});
+    this.setBackgroundMain();
+  }
+
+  setSubmit() {
+    this.setBackgroundSpider();
+    this.seo.set({title: "OKNOWEB // SUBMIT", description: "-SUBMISSIONS PAGE-"});
+  }
+
+  setSubmitForm() {
+    this.router.navigate(['/submit/form']);
+    this.seo.set({title: "OKNOWEB // SUBMIT FORM", description: "* OKNO SUBMIT FORM PAGE *"});
+  }
+
+  setManifestPrelude() {
+    this.setBackgroundSpider();
+    this.seo.set({title: "OKNOWEB // МАНИФЕСТ // ПРЕЛЮДИЯ", description: "-ПРЕЛЮДИЯ К МАНИФЕСТУ OKNO-"});
+  }
+
+  setManifest() {
+    this.setBackgroundSpider();
+    this.seo.set({title: "OKNOWEB // МАНИФЕСТ", description: "-МАНИФЕСТ OKNO-"});
+  }
+
+  setMe() {
+    this.setBackgroundSpiderBlue();
+    this.seo.set({title: "OKNOWEB // ME", description: "-OKNOWEB OKNO ID ME PAGE-"})
+  }
+
+  setLogin() {
+    this.setBackgroundSpider();
+    this.seo.set({title:"OKNOWEB // LOGIN", description: "LOG INTO YOUR OKNO_ID HERE"})
+  }
+
+  setBackgroundMain() {
+    this.setBackground(this.bgMain);
+  }
+
+  setBackgroundSpiderBlue() {
+    this.setBackground(this.bgSpiderBlue);
+  }
+
+  setBackgroundSpider() {
+    this.setBackground(this.bgSpider);
+  }
+
+  setBackground(bg: string) {
+    const body = this.document.body;
+    body.classList.add('min-h-screen');
+    body.style.backgroundImage = `url('/${bg}')`;
+    body.style.backgroundRepeat = 'repeat';
+  }
+}
+function singal<T>(arg0: never[]) {
+  throw new Error("Function not implemented.");
+}

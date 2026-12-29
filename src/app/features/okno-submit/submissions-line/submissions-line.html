@@ -3,7 +3,7 @@
     <div class="inline-flex gap-3 marquee-content" [class.marquee-paused]="marqueePaused">
       @for (sub of submissions.concat(submissions); track $index) {
         <a
-          [routerLink]="'/submissions/' + sub.id"
+          [routerLink]="'/submit/' + sub.id"
           class="inline-block"
           (mouseenter)="showPreview(sub, $event)"
           (mouseleave)="scheduleHide()"

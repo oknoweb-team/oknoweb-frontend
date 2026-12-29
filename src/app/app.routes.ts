@@ -13,8 +13,6 @@ import { ManifestPrelude } from './manifest-prelude/manifest-prelude';
 import { GamejamsPanel } from './features/panel/gamejams/gamejams-panel/gamejams-panel';
 import { GamejamsPage } from './features/gamejams-page/gamejams-page';
 import { CommunityContentEditor } from './features/panel/community-content-editor/community-content-editor';
-import { CarnivalRemoteServer } from './features/carnival-remote-server/carnival-remote-server';
-import { CarnivalPage } from './features/carnival-page/carnival-page';
 import { OknoIdLogin } from './features/okno-id/okno-id-login/okno-id-login';
 import { OknoIdMe } from './features/okno-id/okno-id-me/okno-id-me';
 import { PanelOknoIdEditRequests } from './features/panel/panel-okno-id-edit-requests/panel-okno-id-edit-requests';
@@ -30,31 +28,25 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'home', pathMatch: 'full' },
       { path: 'home', component: Home },
-      { path: 'carnival', component: CarnivalPage },
-      { path: 'carnival_test', component: CarnivalRemoteServer },
       { path: 'manifest-prelude', component: ManifestPrelude },
       { path: 'manifest', component: Manifest },
       { path: 'login', component: OknoIdLogin },
       { path: 'me', component: OknoIdMe },
       { path: 'requests', component: PanelOknoIdEditRequests},
       {
-        path: 'users/:id',
+        path: 'oknoid/:id',
         component: OknoIdPage,
         resolve: { seo: OknoIdResolver }
       },
       {
-        path: 'submit',
+        path: 'submit/form',
         component: Submit,
         resolve: {
           tags: tagsResolver
         },
       },
       {
-        path: 'submissions',
-        component: Submissions,
-      },
-      {
-        path: 'submissions/:id',
+        path: 'submit/:id',
         component: SubmissionPage,
         resolve: { seo: SubmissionResolver }
       },
@@ -63,7 +55,11 @@ export const routes: Routes = [
         component: SubmitSuccess,
       },
       {
-        path: 'gamejams',
+        path: 'submit',
+        component: Submissions,
+      },
+      {
+        path: 'jams',
         component: GamejamsPage,
       },
       {

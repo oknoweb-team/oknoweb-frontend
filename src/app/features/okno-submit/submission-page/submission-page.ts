@@ -1,12 +1,12 @@
-import { Component, inject, Inject, signal } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { DOCUMENT } from '@angular/common';
+import { Component, inject, signal } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { SubmitService } from '../../../core/services/submit-service';
 import { SubmitInfo } from '../../../core/models/submit.model';
 import { Block } from '../../../shared/components/block/block';
 import { Button } from '../../../shared/components/button/button';
 import { Submission } from '../submission/submission';
 import { Sidebar } from '../../../shared/components/sidebar/sidebar';
+import { PageService } from '../../../core/services/page-service';
 
 @Component({
   selector: 'app-submission-page',
@@ -18,12 +18,10 @@ export class SubmissionPage {
   public submission = this._submission.asReadonly();
 
   private _route = inject(ActivatedRoute);
-  private _router = inject(Router);
   private _submitService = inject(SubmitService);
+  private _pageService = inject(PageService);
 
   openReview() {}
-
-  constructor(@Inject(DOCUMENT) private document: Document) {}
 
   ngOnInit() {
     this._route.params.subscribe((params) => {
@@ -33,21 +31,12 @@ export class SubmissionPage {
       this._submitService.getSubmission(id).subscribe({
         next: (submission) => {
           this._submission.set(submission);
-
-          this.document.body.classList.add('min-h-screen');
-          this.document.body.classList.add('bg-[url(/bg.png)]');
-          this.document.body.classList.add('bg-repeat');
+          this._pageService.setSubmitPage(submission);
         },
         error: (e) => {
-          this._router.navigate(["home"])
+          this._pageService.switchToHome();
         }
       });
     });
-  }
-
-  ngOnDestroy() {
-    this.document.body.classList.remove('min-h-screen');
-    this.document.body.classList.remove('bg-[url(/bg.png)]');
-    this.document.body.classList.remove('bg-repeat');
   }
 }

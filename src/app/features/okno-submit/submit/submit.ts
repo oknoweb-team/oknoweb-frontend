@@ -10,6 +10,7 @@ import { SubmitPayload, TagInfo } from '../../../core/models/submit.model';
 import { Button } from '../../../shared/components/button/button';
 import { Sidebar } from '../../../shared/components/sidebar/sidebar';
 import { SeoService } from '../../../core/services/seo-service';
+import { PageService } from '../../../core/services/page-service';
 
 export const tagsResolver: ResolveFn<TagInfo[]> = (
   route: ActivatedRouteSnapshot,
@@ -32,7 +33,7 @@ export interface TagsRouteData
 export class Submit {
   private router = inject(Router);
   private route  = inject(ActivatedRoute);
-  private seo    = inject(SeoService);
+  private pageService = inject(PageService);
 
   private data = toSignal(this.route.data) as Signal<TagsRouteData>;
 
@@ -46,19 +47,10 @@ export class Submit {
 
   submitAccepted: boolean = false;
 
-  constructor(@Inject(DOCUMENT) private document: Document, private submitService: SubmitService) {}
+  constructor(private submitService: SubmitService) {}
+
   ngOnInit() {
-    this.document.body.classList.add('min-h-screen');
-    this.document.body.classList.add('bg-[url(/bg.png)]');
-    this.document.body.classList.add('bg-repeat');
-
-    this.seo.set({title: "OKNOWEB // SUBMIT FORM", description: "* OKNO SUBMIT FORM PAGE *"});
-  }
-
-  ngOnDestroy() {
-    this.document.body.classList.remove('min-h-screen');
-    this.document.body.classList.remove('bg-[url(/bg.png)]');
-    this.document.body.classList.remove('bg-repeat');
+    this.pageService.setSubmitForm();
   }
 
   onTagsChanged(tags: string[]):void {

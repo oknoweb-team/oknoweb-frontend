@@ -1,8 +1,10 @@
 import { isPlatformBrowser, NgClass, NgTemplateOutlet } from '@angular/common';
-import { afterNextRender, ChangeDetectorRef, Component, ElementRef, Inject, Input, PLATFORM_ID, signal } from '@angular/core';
+import { afterNextRender, ChangeDetectorRef, Component, ElementRef, inject, Inject, Input, PLATFORM_ID, signal } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { Button } from '../button/button';
 import { OknoIdCurrent } from '../../../features/okno-id/okno-id-current/okno-id-current';
+import { PageService } from '../../../core/services/page-service';
+import { PanelSubmissionReviewCreator } from '../../../features/panel/submit/panel-submission-review-creator/panel-submission-review-creator';
 
 @Component({
   selector: 'app-sidebar',
@@ -20,8 +22,6 @@ import { OknoIdCurrent } from '../../../features/okno-id/okno-id-current/okno-id
       `]
 })
 export class Sidebar {
-  @Input("navigation") public navigation: [string, string][] = [];
-
   public isHorizontal = signal(true);
   public isExpanded = signal(false);
   public width = signal(20);
@@ -30,6 +30,8 @@ export class Sidebar {
 
   private observer!: IntersectionObserver;
   private intersecting = new Set<HTMLElement>();
+
+  public pageService = inject(PageService);
 
   constructor(
     private elRef: ElementRef<HTMLElement>,
@@ -42,6 +44,26 @@ export class Sidebar {
       this.isHorizontal.set(width > height);
       this.isExpanded.set(this.isHorizontal());
     });
+  }
+
+  home() {
+    this.pageService.switchToHome()
+  }
+
+  submitForm() {
+    this.pageService.switchToSubmitForm()
+  }
+
+  submit() {
+    this.pageService.switchToSubmit()
+  }
+
+  manifest() {
+    this.pageService.switchToManifestPrelude()
+  }
+
+  jams() {
+    this.pageService.switchToJams()
   }
 
   ngAfterViewChecked() {
@@ -88,7 +110,6 @@ export class Sidebar {
     else {
       this.width.set(20);
     }
-
   }
 
   scrollToSection(elementId: string): void {
@@ -115,7 +136,7 @@ export class Sidebar {
        }
      });
 
-     if (bestId !== this.activeId && bestId != null && this.navigation.some(x => x[1] == bestId)) {
+     if (bestId !== this.activeId && bestId != null && this.pageService.navigation().some(x => x[1] == bestId)) {
        this.activeId.set(bestId);
      }
    }

@@ -1,4 +1,4 @@
-import { Component, inject, Input, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { OknoIdService } from '../../../core/services/oknoid-service';
 import { RouterModule } from '@angular/router';
 import { OknowebService } from '../../../core/oknoweb-service';

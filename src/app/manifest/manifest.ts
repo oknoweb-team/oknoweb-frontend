@@ -3,6 +3,7 @@ import { Block } from '../shared/components/block/block';
 import { RouterLink } from '@angular/router';
 import { Sidebar } from '../shared/components/sidebar/sidebar';
 import { SeoService } from '../core/services/seo-service';
+import { PageService } from '../core/services/page-service';
 
 @Component({
   selector: 'app-manifest',
@@ -18,20 +19,11 @@ export class Manifest {
     ["ЦЕЛИ", "goals"],
   ]
 
-  private seo = inject(SeoService);
+  private pageService = inject(PageService);
 
-  constructor(@Inject(DOCUMENT) private document: Document) { }
   ngOnInit() {
-    this.seo.set({title: "OKNOWEB // МАНИФЕСТ", description: "-МАНИФЕСТ OKNO-"});
-
-    this.document.body.classList.add('min-h-screen');
-    this.document.body.classList.add('bg-[url(/spider.png)]');
-    this.document.body.classList.add('bg-repeat');
-  }
-  ngOnDestroy() {
-    this.document.body.classList.remove('min-h-screen');
-    this.document.body.classList.remove('bg-[url(/spider.png)]');
-    this.document.body.classList.remove('bg-repeat');
+    this.pageService.setManifest()
+    this.pageService.setNavigation(this.navigation)
   }
 
 }

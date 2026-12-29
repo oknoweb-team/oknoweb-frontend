@@ -1,5 +1,5 @@
 import { CommonModule, DOCUMENT } from '@angular/common';
-import { Component, Inject, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { Block } from '../../../shared/components/block/block';
@@ -7,7 +7,7 @@ import type { SubmitInfo } from '../../../core/models/submit.model';
 import { SubmissionsList } from '../submissions-list/submissions-list';
 import { SubmitService } from '../../../core/services/submit-service';
 import { Sidebar } from '../../../shared/components/sidebar/sidebar';
-import { SeoService } from '../../../core/services/seo-service';
+import { PageService } from '../../../core/services/page-service';
 
 export enum SortingType {
   OldNew,
@@ -31,7 +31,7 @@ export class Submissions {
   public pending: boolean = true;
 
   private submitService = inject(SubmitService);
-  private seo = inject(SeoService);
+  private pageService = inject(PageService);
 
   openPending() {
     this.pending = true;
@@ -40,22 +40,9 @@ export class Submissions {
     this.pending = false;
   }
 
-  constructor(@Inject(DOCUMENT) private document: Document) {}
-
   ngOnInit() {
-    this.document.body.classList.add('min-h-screen');
-    this.document.body.classList.add('bg-[url(/bgmelted.png)]');
-    this.document.body.classList.add('bg-repeat');
-
-    this.seo.set({title: "OKNOWEB // SUBMIT", description: "-SUBMISSIONS PAGE-"});
-
+    this.pageService.setSubmit();
     this.submitService.getSubmissions().subscribe((s) => { this._submissions.set(s); this.loadingSubmissions.set(false) });
-  }
-
-  ngOnDestroy() {
-    this.document.body.classList.remove('min-h-screen');
-    this.document.body.classList.remove('bg-[url(/bgmelted.png)]');
-    this.document.body.classList.remove('bg-repeat');
   }
 
   public updateNavigation(submissions: SubmitInfo[]) {

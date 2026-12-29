@@ -23,7 +23,7 @@
 
     <br />
 
-    <app-button preset="full t4 pinkalt3" routeLink="manifest-prelude" class="mb-4"
+    <app-button preset="full t4 pinkalt3" (click)="manifest()" class="mb-4"
       ><b>НАШ МАНИФЕСТ</b></app-button
     >
     <br />
@@ -123,10 +123,10 @@
           бесплатно!
         </div>
         <div class="w-full flex flex-col gap-y-4 items-center mt-4 mb-6">
-          <app-button preset="full blue t5 scale" routeLink="/submit" class="w-full"
+          <app-button preset="full blue t5 scale" (click)="submitForm()" class="w-full"
             >* submit *</app-button
           >
-          <app-button preset="full blue t4 scale" routeLink="submissions" class="w-full" target=""
+          <app-button preset="full blue t4 scale" (click)="submit()" class="w-full" target=""
             >сабмиты</app-button
           >
         </div>
@@ -156,14 +156,14 @@
         </div>
 
         <div class="w-full mt-4">
-          <app-button preset="full blue t4 scale" routeLink="/gamejams">архив</app-button>
+          <app-button preset="full blue t4 scale" (click)="jams()">архив</app-button>
         </div>
       </b>
     </div>
   </app-block>
 
   <!-- DONATION BLOCK -->
-  <div class="font-main font-bold flex justify-center mbe-5 mbs-5 bg-[url(/donation_bg.png)]" id="donation">
+  <div class="font-main font-bold flex justify-center mbe-5 mbs-5 bg-[url(/donation_bg.webp)]" id="donation">
     <div
       class="w-full border-10 3xl:border-20 border-pink-500 border-double px-4 sm:px-6 lg:px-8"
     >

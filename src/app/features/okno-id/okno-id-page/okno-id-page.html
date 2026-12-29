@@ -1,8 +1,6 @@
-<app-sidebar [navigation]="[]">
-  @if (Current() != null)
-  {
-    <div class="md:px-[2vw] md:pt-4">
-        <app-okno-id-block [oknoId]="Current()!"></app-okno-id-block>
-    </div>
-  }
-</app-sidebar>
+@if (Current() != null)
+{
+  <div class="md:px-[2vw] md:pt-4">
+      <app-okno-id-block [oknoId]="Current()!"></app-okno-id-block>
+  </div>
+}
