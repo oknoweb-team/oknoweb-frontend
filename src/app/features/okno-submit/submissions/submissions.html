@@ -1,74 +1,73 @@
 <link href="https://www.nerdfonts.com/assets/css/webfont.css" rel="stylesheet" />
-<app-sidebar>
-  <div class="md:px-[4vw]">
-  <app-block margin="md:mx-[2vw]">
-    <div class="w-full flex justify-center">
-      <img
-        class="h-38 md:h-80 object-contain object-center"
-        src="submit_logo.png"
-        alt="OKNO*SUBMIT"
-      />
+
+<div class="md:px-[4vw]">
+<app-block margin="md:mx-[2vw]">
+  <div class="w-full flex justify-center">
+    <img
+      class="h-38 md:h-80 object-contain object-center"
+      src="submit_logo.png"
+      alt="OKNO*SUBMIT"
+    />
+    </div>
+      <div class="font-main text-2xl text-center font-bold">
+        <p class="mt-2 mb-2">
+          OknoSubmit - это сервис для разработчиков игр и игроков. Мы помогаем малоизвестным авторам
+          заявить о себе
+        </p>
+
+        <hr class="border-blue-700" />
+        <hr class="border-blue-700" />
+
+        <p class="mt-2 mb-2">
+          Если ты разработчик -
+          <span
+            class="inline-block transition-all duration-100 hover:scale-102  text-pink-500 hover:cursor-pointer hover:text-pink-400 "
+            routerLink="/submit"
+            routerLinkActive="active"
+            rel="noopener noreferrer"
+            target="_blank"
+            >отправляй игру</span
+          >
+          - мы продвинем её бесплатно через тонны контента с твоим проектом.
+        </p>
+
+        <hr class="border-blue-700" />
+        <hr class="border-blue-700" />
+        <p class="mt-2 mb-2">
+          Если ты игрок - здесь ты найдешь свежие инди-игры и новых авторов. Играй, оставляй фидбек, помогай талантам
+          расти - и становись частью нашего сообщества
+
+        </p>
+        <hr class="border-blue-700">
+        <hr class="border-blue-700">
+        <p class="mt-2 mb-2 font-black text-3xl">Всего игр</p>
+        <p class="mt-2 mb-2 font-black text-5xl">
+          {{submissions().length}}
+        </p>
       </div>
-        <div class="font-main text-2xl text-center font-bold">
-          <p class="mt-2 mb-2">
-            OknoSubmit - это сервис для разработчиков игр и игроков. Мы помогаем малоизвестным авторам
-            заявить о себе
-          </p>
 
-          <hr class="border-blue-700" />
-          <hr class="border-blue-700" />
+      <br />
+</app-block>
 
-          <p class="mt-2 mb-2">
-            Если ты разработчик -
-            <span
-              class="inline-block transition-all duration-100 hover:scale-102  text-pink-500 hover:cursor-pointer hover:text-pink-400 "
-              routerLink="/submit"
-              routerLinkActive="active"
-              rel="noopener noreferrer"
-              target="_blank"
-              >отправляй игру</span
-            >
-            - мы продвинем её бесплатно через тонны контента с твоим проектом.
-          </p>
-
-          <hr class="border-blue-700" />
-          <hr class="border-blue-700" />
-          <p class="mt-2 mb-2">
-            Если ты игрок - здесь ты найдешь свежие инди-игры и новых авторов. Играй, оставляй фидбек, помогай талантам
-            расти - и становись частью нашего сообщества
-
-          </p>
-          <hr class="border-blue-700">
-          <hr class="border-blue-700">
-          <p class="mt-2 mb-2 font-black text-3xl">Всего игр</p>
-          <p class="mt-2 mb-2 font-black text-5xl">
-            {{submissions().length}}
-          </p>
-        </div>
-
-        <br />
-  </app-block>
-
-  @if (loadingSubmissions())
-  {
-    <div class="font-main font-bold text-4xl text-white text-center">
-      ***
-      <br>
-      loading submissions
-      <br>
-      ***
-    </div>
-  }
-  @else {
-    <div class="border-double border-8 border-pink-400 px-4">
-      <app-submissions-list
-        [submissions]="submissions()"
-        (showcaseChanged)="updateNavigation($event)"
-        label="label"
-        label="reviewed"
-        class="w-full"
-        ></app-submissions-list>
-    </div>
-  }
+@if (loadingSubmissions())
+{
+  <div class="font-main font-bold text-4xl text-white text-center">
+    ***
+    <br>
+    loading submissions
+    <br>
+    ***
   </div>
-</app-sidebar>
+}
+@else {
+  <div class="border-double border-8 border-pink-400 px-4">
+    <app-submissions-list
+      [submissions]="submissions()"
+      (showcaseChanged)="updateNavigation($event)"
+      label="label"
+      label="reviewed"
+      class="w-full"
+      ></app-submissions-list>
+  </div>
+}
+</div>

@@ -1,9 +1,3 @@
-<ng-template #content>
-  <div class="w-full">
-    <ng-content class="w-full"></ng-content>
-  </div>
-</ng-template>
-
 <ng-template #oknologo> </ng-template>
 
 @if (isHorizontal()) {
@@ -102,7 +96,7 @@
   </aside>
 
   <main class="flex-1 overflow-y-auto">
-    <ng-container *ngTemplateOutlet="content" />
+    <router-outlet></router-outlet>
   </main>
 </div>
 } @else {
@@ -192,6 +186,6 @@
 </aside>
 
 <main class="flex-1 overflow-y-auto">
-  <ng-container *ngTemplateOutlet="content" />
+  <router-outlet></router-outlet>
 </main>
 }

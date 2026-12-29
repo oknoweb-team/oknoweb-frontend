@@ -1,46 +1,44 @@
-<app-sidebar [navigation]="[]">
-  <div class="flex min-h-screen w-full items-center justify-center">
-    <app-block color="red-500" class="p-10 w-full max-w-500">
-      <div class="items-center justify-center m-4">
-        <h1 class="mb-6 text-center font-main text-5xl font-bold text-blue-800">OKNO ID LOGIN</h1>
-        <form (ngSubmit)="onLogin()" class="flex flex-col gap-4 mb-4">
-          <div class="flex flex-col gap-2">
-            <input
-              id="token"
-              name="token"
-              type="text"
-              [(ngModel)]="token"
-              placeholder="TOKEN"
-              autocomplete="off"
-              class="w-full text-center text-4xl md:text-6xl font-bold text-blue-700 border-blue-700 border-4"
-              maxlength="12"
-            />
-          </div>
+<div class="flex min-h-screen w-full items-center justify-center">
+  <app-block color="red-500" class="p-10 w-full max-w-500">
+    <div class="items-center justify-center m-4">
+      <h1 class="mb-6 text-center font-main text-5xl font-bold text-blue-800">OKNO ID LOGIN</h1>
+      <form (ngSubmit)="onLogin()" class="flex flex-col gap-4 mb-4">
+        <div class="flex flex-col gap-2">
+          <input
+            id="token"
+            name="token"
+            type="text"
+            [(ngModel)]="token"
+            placeholder="TOKEN"
+            autocomplete="off"
+            class="w-full text-center text-4xl md:text-6xl font-bold text-blue-700 border-blue-700 border-4"
+            maxlength="12"
+          />
+        </div>
 
-          <app-button preset="full blue scale" type="submit" [disabled]="!token.trim() || isLoading">
-            @if (isLoading) {
-              <span>Загрузка...</span>
-            } @else {
-              <span>Войти</span>
-            }
-          </app-button>
-
-          @if (error()) {
-            <p class="text-center text-sm font-bold text-pink-500">{{ error }}</p>
+        <app-button preset="full blue scale" type="submit" [disabled]="!token.trim() || isLoading">
+          @if (isLoading) {
+            <span>Загрузка...</span>
+          } @else {
+            <span>Войти</span>
           }
+        </app-button>
 
-          <div class="font-bold font-main text-xl text-center border-t-4 border-red-600 pt-4">
-            Для создания Okno ID вам нужно зайти в бота
-            <a class="inline-block transition-all duration-100 hover:scale-102  text-blue-500 hover:cursor-pointer hover:text-blue-400 "
-               href="https://t.me/oknoservantbot"
-               target="_blank">
-                @oknoservantbot
-            </a>
-            нажать "Регистрация". Теперь пропишите команду /auth введите токен.
-          </div>
+        @if (error()) {
+          <p class="text-center text-sm font-bold text-pink-500">{{ error }}</p>
+        }
 
-        </form>
-      </div>
-    </app-block>
+        <div class="font-bold font-main text-xl text-center border-t-4 border-red-600 pt-4">
+          Для создания Okno ID вам нужно зайти в бота
+          <a class="inline-block transition-all duration-100 hover:scale-102  text-blue-500 hover:cursor-pointer hover:text-blue-400 "
+              href="https://t.me/oknoservantbot"
+              target="_blank">
+              @oknoservantbot
+          </a>
+          нажать "Регистрация". Теперь пропишите команду /auth введите токен.
+        </div>
+
+      </form>
+    </div>
+  </app-block>
   </div>
-</app-sidebar>

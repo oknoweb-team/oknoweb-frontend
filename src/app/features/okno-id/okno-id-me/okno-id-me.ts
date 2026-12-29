@@ -1,6 +1,5 @@
 import { Component, DOCUMENT, Inject, inject, signal } from '@angular/core';
 import { OknoId } from '../../../core/models/oknoid.models';
-import { OknoIdService } from '../../../core/services/oknoid-service';
 import { Block } from '../../../shared/components/block/block';
 import { Sidebar } from '../../../shared/components/sidebar/sidebar';
 import { Button } from '../../../shared/components/button/button';
@@ -9,6 +8,7 @@ import { OknoIdEditor } from '../okno-id-editor/okno-id-editor';
 import { Router } from '@angular/router';
 import { OknoIdCardDownload } from '../okno-id-card-download/okno-id-card-download';
 import { SeoService } from '../../../core/services/seo-service';
+import { OknowebService } from '../../../core/oknoweb-service';
 
 @Component({
   selector: 'app-okno-id-me',
@@ -17,11 +17,11 @@ import { SeoService } from '../../../core/services/seo-service';
   styleUrl: './okno-id-me.css',
 })
 export class OknoIdMe {
-  public readonly Current = signal<OknoId | null>(null);
   public Loading = signal(true);
   public Edit = signal(false);
 
-  private oknoIdService = inject(OknoIdService);
+  private oknowebService = inject(OknowebService);
+  public Current() { return this.oknowebService.oknoId() }
   private readonly router = inject(Router);
 
   private seo = inject(SeoService);
@@ -38,16 +38,7 @@ export class OknoIdMe {
   }
 
   private loadMe() {
-    this.oknoIdService.getMe().subscribe({
-      next: (oknoId: OknoId) => {
-        this.Current.set(oknoId);
-        this.Loading.set(false);
-      },
-      error: (err) => {
-        this.Loading.set(false);
-        this.router.navigate(["/login"]);
-      },
-    });
+    this.oknowebService.fetchMe();
   }
 
   toggleEdit() {

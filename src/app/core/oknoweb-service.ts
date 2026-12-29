@@ -1,0 +1,34 @@
+import { inject, Injectable, signal } from "@angular/core";
+import { catchError, map, Observable, of } from "rxjs"
+import { OknoId } from "./models/oknoid.models";
+import { OknoIdService } from "./services/oknoid-service";
+import { HttpErrorResponse } from "@angular/common/http";
+
+@Injectable({
+  providedIn: 'root'
+})
+export class OknowebService {
+  private _oknoId = signal<OknoId | null>(null);
+  public readonly oknoId = this._oknoId.asReadonly();
+
+  private oknoIdService = inject(OknoIdService);
+
+  tryLogin(token:string): Observable<boolean> {
+    return this.oknoIdService.login(token).pipe(
+      map(res => {
+        return true;
+      }),
+      catchError(() => of(false))
+    );
+  }
+  fetchMe() {
+    this.oknoIdService.getMe().subscribe({
+      next: (myOknoId) => {
+        this._oknoId.set(myOknoId)
+      },
+      error: (err: HttpErrorResponse) => {
+      },
+      complete: () => { }
+    });
+  }
+}

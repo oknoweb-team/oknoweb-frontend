@@ -6,6 +6,7 @@ import { FormControl } from '@angular/forms';
 import { Button } from '../../../shared/components/button/button';
 import { Block } from '../../../shared/components/block/block';
 import { OknoIdService } from '../../../core/services/oknoid-service';
+import { OknowebService } from '../../../core/oknoweb-service';
 
 type OknoIdForm = FormGroup<{
   bio: FormControl<string | null>;
@@ -30,6 +31,7 @@ export class OknoIdEditor {
 
   private readonly fb = inject(FormBuilder);
   private readonly oknoIdService = inject(OknoIdService);
+  private readonly oknowebService = inject(OknowebService);
 
   public avatarUpdated = signal(false);
 
@@ -61,6 +63,7 @@ export class OknoIdEditor {
   apply() {
     this.oknoIdService.postMe(this.createOknoIdEdit()).subscribe(() => {
       this.quit.emit();
+      this.oknowebService.fetchMe();
     });
   }
 

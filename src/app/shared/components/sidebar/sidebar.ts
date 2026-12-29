@@ -1,12 +1,13 @@
 import { isPlatformBrowser, NgClass, NgTemplateOutlet } from '@angular/common';
 import { afterNextRender, ChangeDetectorRef, Component, ElementRef, Inject, Input, PLATFORM_ID, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import { Button } from '../button/button';
 import { OknoIdCurrent } from '../../../features/okno-id/okno-id-current/okno-id-current';
 
 @Component({
   selector: 'app-sidebar',
-  imports: [Button, RouterLink, NgTemplateOutlet, NgClass, OknoIdCurrent],
+  imports: [Button, RouterLink, NgTemplateOutlet, NgClass, OknoIdCurrent, RouterOutlet ],
+  standalone: true,
   templateUrl: './sidebar.html',
   styles: [`
         .runningLine {

@@ -21,69 +21,75 @@ import { PanelOknoIdEditRequests } from './features/panel/panel-okno-id-edit-req
 import { OknoIdPage } from './features/okno-id/okno-id-page/okno-id-page';
 import { OknoIdResolver } from './features/okno-id/okno-id-page/okno-id-resolver';
 import { SubmissionResolver } from './features/okno-submit/submission-page/submission-resolver';
+import { Sidebar } from './shared/components/sidebar/sidebar';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'home', pathMatch: 'full' },
-
-  { path: 'home', component: Home },
-  { path: 'carnival', component: CarnivalPage },
-  { path: 'carnival_test', component: CarnivalRemoteServer },
-  { path: 'manifest-prelude', component: ManifestPrelude },
-  { path: 'manifest', component: Manifest },
-  { path: 'login', component: OknoIdLogin },
-  { path: 'me', component: OknoIdMe },
-  { path: 'requests', component: PanelOknoIdEditRequests},
   {
-    path: 'users/:id',
-    component: OknoIdPage,
-    resolve: { seo: OknoIdResolver }
-  },
-  {
-    path: 'submit',
-    component: Submit,
-    resolve: {
-      tags: tagsResolver
-    },
-  },
-  {
-    path: 'submissions',
-    component: Submissions,
-  },
-  {
-    path: 'submissions/:id',
-    component: SubmissionPage,
-    resolve: { seo: SubmissionResolver }
-  },
-  {
-    path: 'submit/success/:id',
-    component: SubmitSuccess,
-  },
-  {
-    path: 'gamejams',
-    component: GamejamsPage,
-  },
-  {
-    path: 'panel',
-    component: PanelRoot,
-  },
-  {
-    path: 'panel/login',
-    component: PanelLogin,
-  },
-  {
-    path: 'panel/submit',
-    component: PanelSubmit,
-  },
-  {
-    path: 'panel/gamejams',
-    component: GamejamsPanel,
-  },
-  {
-    path: 'panel/community-content',
-    component: CommunityContentEditor,
-  },
-  {
-    path: 'panel/submit/tags',
-    component: PanelSubmitTags,
-  },
+    path: '',
+    component: Sidebar,
+    children: [
+      { path: '', redirectTo: 'home', pathMatch: 'full' },
+      { path: 'home', component: Home },
+      { path: 'carnival', component: CarnivalPage },
+      { path: 'carnival_test', component: CarnivalRemoteServer },
+      { path: 'manifest-prelude', component: ManifestPrelude },
+      { path: 'manifest', component: Manifest },
+      { path: 'login', component: OknoIdLogin },
+      { path: 'me', component: OknoIdMe },
+      { path: 'requests', component: PanelOknoIdEditRequests},
+      {
+        path: 'users/:id',
+        component: OknoIdPage,
+        resolve: { seo: OknoIdResolver }
+      },
+      {
+        path: 'submit',
+        component: Submit,
+        resolve: {
+          tags: tagsResolver
+        },
+      },
+      {
+        path: 'submissions',
+        component: Submissions,
+      },
+      {
+        path: 'submissions/:id',
+        component: SubmissionPage,
+        resolve: { seo: SubmissionResolver }
+      },
+      {
+        path: 'submit/success/:id',
+        component: SubmitSuccess,
+      },
+      {
+        path: 'gamejams',
+        component: GamejamsPage,
+      },
+      {
+        path: 'panel',
+        component: PanelRoot,
+      },
+      {
+        path: 'panel/login',
+        component: PanelLogin,
+      },
+      {
+        path: 'panel/submit',
+        component: PanelSubmit,
+      },
+      {
+        path: 'panel/gamejams',
+        component: GamejamsPanel,
+      },
+      {
+        path: 'panel/community-content',
+        component: CommunityContentEditor,
+      },
+      {
+        path: 'panel/submit/tags',
+        component: PanelSubmitTags,
+      },
+    ]
+  }
 ];

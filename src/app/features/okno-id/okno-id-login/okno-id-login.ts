@@ -10,6 +10,7 @@ import { catchError, of } from 'rxjs';
 import { OknoId } from '../../../core/models/oknoid.models';
 import { HttpErrorResponse } from '@angular/common/http';
 import { SeoService } from '../../../core/services/seo-service';
+import { OknowebService } from '../../../core/oknoweb-service';
 
 @Component({
   selector: 'app-okno-id-login',
@@ -18,7 +19,7 @@ import { SeoService } from '../../../core/services/seo-service';
   styleUrl: './okno-id-login.css',
 })
 export class OknoIdLogin {
-  private oknoIdService  = inject(OknoIdService);
+  private oknowebService  = inject(OknowebService);
   private router: Router = inject(Router);
   protected seoService   = inject(SeoService);
 
@@ -38,16 +39,16 @@ export class OknoIdLogin {
     this.seoService.set({title:"OKNOWEB // LOGIN", description: "LOG INTO YOUR OKNO_ID HERE"})
 
     this.isLoading = true;
-    this.oknoIdService.login(this.token).subscribe({
-      next: () => {
-        this.router.navigate(['/home']);
+    this.oknowebService.tryLogin(this.token).subscribe((result) => {
+      if (result) {
+        this.router.navigate(['/me']);
         this.isLoading = false;
-      },
-      error: (err: HttpErrorResponse) => {
+      }
+      else {
         this.error.set("Неверный токен");
         this.isLoading = false;
-      },
-    });;
+      }
+    });
   }
 
   ngOnDestroy() {
