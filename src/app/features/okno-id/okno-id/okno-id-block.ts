@@ -1,20 +1,33 @@
-import { Component, inject, Input } from '@angular/core';
+import { Component, inject, Input, signal } from '@angular/core';
 import { OknoId } from '../../../core/models/oknoid.models';
 import { Block } from '../../../shared/components/block/block';
 import { OknoIdService } from '../../../core/services/oknoid-service';
 import { HttpClient } from '@angular/common/http';
+import { SubmitInfo } from '../../../core/models/submit.model';
+import { SubmitService } from '../../../core/services/submit-service';
+import { Button } from '../../../shared/components/button/button';
 
 @Component({
   selector: 'app-okno-id-block',
-  imports: [Block],
+  imports: [Block, Button],
   templateUrl: './okno-id-block.html',
   styleUrl: './okno-id-block.css',
 })
 export class OknoIdBlock {
   private oknoIdService = inject(OknoIdService);
+  private submitService  = inject(SubmitService);
+
   private readonly http = inject(HttpClient);
 
   @Input() public oknoId!: OknoId;
+
+  submissions = signal<SubmitInfo[]>([]);
+
+  ngOnInit() {
+    this.submitService.getSubmissionsFrom(this.oknoId.id).subscribe((data) => {
+      this.submissions.set(data);
+    });
+  }
 
   format(link:string): string {
     return link.replace("https://", "").replace("www.", "")
@@ -79,5 +92,9 @@ export class OknoIdBlock {
       },
       error: (err) => console.log('fail', err),
     });
+  }
+
+  submitCover(id:string) {
+    return this.submitService.getSubmissionHorizontalCover(id);
   }
 }

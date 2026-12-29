@@ -31,12 +31,12 @@ export class SubmitService {
     return this.http.get<SubmitInfo>(this.apiUrl + "/v2/submissions/" + id, { transferCache: false });
   }
 
-  getSubmissionHorizontalCover(id: string): Observable<Blob> {
-    return this.http.get(this.apiUrl + "/submissions/" + id + "/cover_horizontal", { responseType: 'blob' } );
+  getSubmissionHorizontalCover(id: string): string {
+    return "https://oknoweb.ru"+this.apiUrl+"/submissions/" + id + "/cover_horizontal";
   }
 
-  getSubmissionVerticalCover(id: string): Observable<Blob> {
-    return this.http.get(this.apiUrl + "/submissions/" + id + "/cover_vertical", { responseType: 'blob' } );
+  getSubmissionVerticalCover(id: string): string {
+    return "https://oknoweb.ru"+this.apiUrl+"/submissions/" + id + "/cover_vertical";
   }
 
   getCategories(): Observable<TagCategoryInfo[]> {
@@ -53,5 +53,9 @@ export class SubmitService {
 
   getTagsInCategory(category:string): Observable<string[]> {
     return this.http.get<string[]>(this.apiUrl + "/tags/categories/" + category)
+  }
+
+  getSubmissionsFrom(id: number): Observable<SubmitInfo[]>  {
+    return this.http.get<SubmitInfo[]>(this.apiUrl + "/submissions?="+id)
   }
 }

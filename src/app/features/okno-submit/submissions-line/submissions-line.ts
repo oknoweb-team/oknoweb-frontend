@@ -97,10 +97,7 @@ export class SubmissionsLine implements OnDestroy {
     }
     this.loading.add(id);
 
-    this.submitService.getSubmissionHorizontalCover(id).subscribe({
-      next: (blob) => this.saveCover(id, URL.createObjectURL(blob)),
-      error: () => this.saveCover(id, null),
-    });
+    this.saveCover(id, this.submitService.getSubmissionHorizontalCover(id));
   }
 
   private saveCover(id: string, url: string | null): void {

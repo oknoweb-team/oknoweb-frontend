@@ -101,6 +101,7 @@ export class PageService {
   }
 
   setSubmitPage(submitInfo: SubmitInfo) {
+    this.setBackgroundMain();
     const title = `OKNOWEB // ${submitInfo.name}`;
     const avatar = `https://oknoweb.ru/api/submissions/${submitInfo.id}/cover_horizontal`;
 

@@ -34,10 +34,10 @@ export class Submission {
       this.isHorizontal.set(width > height);
       this.horizontalObservable.subscribe(() => {
         if (this.isHorizontal()) {
-          this.submitService.getSubmissionHorizontalCover(this.submission.id).subscribe((b) => this.coverUrl.set(URL.createObjectURL(b)));
+          this.coverUrl.set(this.submitService.getSubmissionHorizontalCover(this.submission.id));
         }
         else {
-          this.submitService.getSubmissionVerticalCover(this.submission.id).subscribe((b) => this.coverUrl.set(URL.createObjectURL(b)));
+          this.coverUrl.set(this.submitService.getSubmissionVerticalCover(this.submission.id));
         }
       })
     });
