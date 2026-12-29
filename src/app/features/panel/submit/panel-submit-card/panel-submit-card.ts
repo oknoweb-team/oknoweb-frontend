@@ -27,7 +27,8 @@ export class PanelSubmitCard {
 
   private panelService: PanelService = inject(PanelService);
 
-  ngOnInit() { }
+  ngOnInit() {
+  }
 
   isUnverified(): boolean {
     return this.submission.status === "unverified"
@@ -62,6 +63,11 @@ export class PanelSubmitCard {
   saveChanges() {
     this.editMode = false;
 
+    let authorId:number|null = Number(this.editAuthorId.value);
+    if (authorId == 0) {
+      authorId = null;
+    }
+
     const payload: SubmissionEditPayload = {
       name : this.editName.value || "",
       author: this.editAuthor.value || "",
@@ -69,7 +75,7 @@ export class PanelSubmitCard {
       additionalInfo : this.editAdditionalInfo.value || "",
       date: this.editDate.value || "",
       tags: this.editTags,
-      author_id: Number(this.editAuthorId.value),
+      author_id: authorId,
       token: null
     };
 

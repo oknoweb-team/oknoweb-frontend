@@ -44,17 +44,7 @@ export class PanelSubmit extends PanelPage {
   }
 
   protected override validationPassed(): void {
-    this.document.body.classList.add('min-h-screen');
-    this.document.body.classList.add('bg-[url(/bg.png)]');
-    this.document.body.classList.add('bg-repeat');
-
     this.loadSubmissions();
-  }
-
-  ngOnDestroy() {
-    this.document.body.classList.remove('min-h-screen');
-    this.document.body.classList.remove('bg-[url(/bg.png)]');
-    this.document.body.classList.remove('bg-repeat');
   }
 
   openPending() {
@@ -72,6 +62,7 @@ export class PanelSubmit extends PanelPage {
     this.panelService.getSubmissions()
       .then(r => { if (!r.ok) throw new Error(r.status + ''); return r.json(); })
       .then((data: SubmitInfo[]) => {
+        data = [...data].sort((a, b) => Number(a.id) - Number(b.id));
         this._unverified.set(data.filter(s => s.status === 'unverified'));
         this._verified.set(data.filter(s => s.status !== 'unverified'));
         this._loading.set(false);

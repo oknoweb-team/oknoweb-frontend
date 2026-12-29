@@ -9,15 +9,7 @@
           [(ngModel)]="username"
           name="username"
           type="text"
-          placeholder="Логин"
-          required
-        />
-        <input
-          class="bg-white text-blue-700 font-main text-2xl md:text-3xl text-center border-5 border-blue-700 focus:outline-blue-400 w-full rounded mb-2"
-          [(ngModel)]="password"
-          name="password"
-          type="password"
-          placeholder="Пароль"
+          placeholder="TOKEN"
           required
         />
         <app-button preset="full blue t5" (onClick)="login()" class="w-full">Войти</app-button>
