@@ -12,6 +12,7 @@ export interface SubmissionEditPayload {
   link: string;
   additionalInfo: string;
   author: string;
+  author_id: number | null;
   tags: string[];
   date: string;
   token: string | null;

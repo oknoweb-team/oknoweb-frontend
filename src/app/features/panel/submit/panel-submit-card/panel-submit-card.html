@@ -13,6 +13,8 @@
           <br>
           <b> Author: </b> <span>{{submission.author}}</span>
           <br>
+          <b> AuthorId: </b> <span>{{submission.userId}}</span>
+          <br>
           <b> Tags: </b>
           @for (tag of submission.tags; track $index){ {{tag}} }
           <br>
@@ -73,6 +75,15 @@
           [formControl]="editAuthor"
           [maxLength]="60"
           placeholder="Автор"
+          class="bg-white text-blue-700 font-main text-2xl md:text-[2vw] text-center border-4 3xl:border-8 border-pink-400 focus:ring-0 focus:outline-2 focus:outline-pink-400 font-bold w-full mb-2 3xl:mb-8"
+        />
+
+        <input
+          id="author"
+          type="number"
+          [formControl]="editAuthorId"
+          [maxLength]="60"
+          placeholder="Автор ID"
           class="bg-white text-blue-700 font-main text-2xl md:text-[2vw] text-center border-4 3xl:border-8 border-pink-400 focus:ring-0 focus:outline-2 focus:outline-pink-400 font-bold w-full mb-2 3xl:mb-8"
         />
 

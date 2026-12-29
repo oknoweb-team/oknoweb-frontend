@@ -115,35 +115,35 @@
         <div class="text-center">
           <div class="block font-main font-bold pt-2 pb-4 border-b-4 border-pink-500 mx-4">
             <app-button
-              routerLink="/home"
+              (click)="home()"
               preset="t3 text"
             >
               ГЛАВНАЯ
             </app-button>
             <br />
             <app-button
-              routerLink="/submit"
+              (click)="submitForm()"
               preset="t3 text"
             >
               SUBMITНУТЬ
             </app-button>
             <br />
             <app-button
-              routerLink="/submissions"
+              (click)="submit()"
               preset="t3 text"
             >
               САБМИТЫ
             </app-button>
             <br />
             <app-button
-              routerLink="/manifest-prelude"
+              (click)="manifest()"
               preset="t3 text"
             >
               МАНИФЕСТ
             </app-button>
             <br />
             <app-button
-              routerLink="/gamejams"
+              (click)="jams()"
               preset="t3 text"
             >
               ДЖЕМЫ

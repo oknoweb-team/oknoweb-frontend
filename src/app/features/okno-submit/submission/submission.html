@@ -12,7 +12,12 @@
         </div>
 
         <div class="font-main text-[20px] leading-8 text-center md:text-2xl text-[#000555] mt-1 mb-7">
-          <h2><b> by {{ this.submission.author }}</b></h2>
+          @if(submission.userId) {
+            <app-button preset="textblue" (click)="author()">{{ submission.author }}</app-button>
+          }
+          @else {
+            <h2><b> by {{ this.submission.author }}</b></h2>
+          }
         </div>
 
         <div class="font-main text-1xl text-balance text-center md:text-2xl text-[#000555] break-all mb-5">

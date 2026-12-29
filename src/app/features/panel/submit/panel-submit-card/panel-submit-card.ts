@@ -22,6 +22,7 @@ export class PanelSubmitCard {
   editAdditionalInfo = new FormControl("");
   editAuthor = new FormControl("");
   editDate = new FormControl("");
+  editAuthorId = new FormControl("");
   editTags: string[] = [];
 
   private panelService: PanelService = inject(PanelService);
@@ -50,6 +51,9 @@ export class PanelSubmitCard {
     this.editLink.setValue(this.submission.link);
     this.editAdditionalInfo.setValue(this.submission.additionalInfo);
     this.editAuthor.setValue(this.submission.author);
+    if (this.submission.userId) {
+      this.editAuthorId.setValue(this.submission.userId.toString());
+    }
     this.editDate.setValue(this.submission.date);
 
     this.editMode = true;
@@ -65,6 +69,7 @@ export class PanelSubmitCard {
       additionalInfo : this.editAdditionalInfo.value || "",
       date: this.editDate.value || "",
       tags: this.editTags,
+      author_id: Number(this.editAuthorId.value),
       token: null
     };
 

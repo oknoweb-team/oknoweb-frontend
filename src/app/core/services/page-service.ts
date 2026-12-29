@@ -86,6 +86,8 @@ export class PageService {
   }
 
   setOknoIdPage(oknoId: OknoId) {
+    this.setBackgroundSpiderBlue();
+
     const title = `OKNOWEB // OKNO_ID ${oknoId.username ?? oknoId.first_name}`;
     const avatar = `https://oknoweb.ru/api/v2/user/${oknoId.id}/avatar`;
 
@@ -166,7 +168,4 @@ export class PageService {
     body.style.backgroundImage = `url('/${bg}')`;
     body.style.backgroundRepeat = 'repeat';
   }
-}
-function singal<T>(arg0: never[]) {
-  throw new Error("Function not implemented.");
 }

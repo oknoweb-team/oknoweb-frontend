@@ -5,10 +5,12 @@ import { SubmitService } from '../../../core/services/submit-service';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { Sidebar } from '../../../shared/components/sidebar/sidebar';
 import { ImageComponent } from '../../../shared/components/image/image';
+import { Button } from '../../../shared/components/button/button';
+import { PageService } from '../../../core/services/page-service';
 
 @Component({
   selector: 'app-submission',
-  imports: [ SubmissionReviews, Sidebar, ImageComponent ],
+  imports: [ SubmissionReviews, Sidebar, ImageComponent, Button ],
   templateUrl: './submission.html',
 })
 export class Submission {
@@ -17,11 +19,12 @@ export class Submission {
   public coverUrl = signal<string | null>(null)
   public isHorizontal = signal(true);
 
-  public screenshots= signal<string[]>([]);
+  public screenshots = signal<string[]>([]);
 
   public horizontalObservable = toObservable(this.isHorizontal);
 
   private submitService = inject(SubmitService);
+  private pageService = inject(PageService);
 
   constructor() {
     afterNextRender(() => {
@@ -46,5 +49,15 @@ export class Submission {
       screenshots.push(`https://oknoweb.ru/api/v2/submissions/${this.submission.id}/screenshoots/${i}`)
     }
     this.screenshots.set(screenshots);
+  }
+
+  link(): string {
+    return "oknoId/" + this.submission.userId;
+  }
+
+  author() {
+    if (this.submission.userId) {
+      this.pageService.swtichToOknoId(this.submission.userId);
+    }
   }
 }

@@ -85,7 +85,7 @@ export class Button {
           break;
 
         case "textblue":
-          this.color = "font-main font-bold text-blue-600 hover:text-blue-500 active:scale-95 active:text-blue-700 hover:cursor-pointer transition-all transition-50"
+          this.color = "font-main font-bold text-blue-600 hover:text-blue-500 hover:scale-105 active:scale-95 active:text-blue-700 hover:cursor-pointer transition-all transition-50"
           break;
 
         case 't0':
