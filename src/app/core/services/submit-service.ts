@@ -56,6 +56,6 @@ export class SubmitService {
   }
 
   getSubmissionsFrom(id: number): Observable<SubmitInfo[]>  {
-    return this.http.get<SubmitInfo[]>(this.apiUrl + "/submissions?author_id="+id)
+    return this.http.get<SubmitInfo[]>(this.apiUrl + "/v2/submissions?author_id="+id)
   }
 }
