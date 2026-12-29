@@ -114,6 +114,12 @@ export class PageService {
     this._page.set(Pages.Home)
   }
 
+  setPanel() {
+    this.setBackgroundMain();
+    this.seo.set({title:"OKNOWEB // PANEL", description:"secret page... nobody should know about it"})
+    this._page.set(Pages.Panel)
+  }
+
   setSubmit() {
     this.setBackgroundSpider();
     this.seo.set({title: "OKNOWEB // SUBMIT", description: "-SUBMISSIONS PAGE-"});
@@ -160,6 +166,10 @@ export class PageService {
 
   setBackgroundSpider() {
     this.setBackground(this.bgSpider);
+  }
+
+  setBackgroundMelted() {
+    this.setBackground(this.bgMelted);
   }
 
   setBackground(bg: string) {
