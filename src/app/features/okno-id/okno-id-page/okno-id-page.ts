@@ -3,15 +3,13 @@ import { OknoId } from '../../../core/models/oknoid.models';
 import { OknoIdService } from '../../../core/services/oknoid-service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { OknoIdBlock } from '../okno-id/okno-id-block';
-import { Sidebar } from '../../../shared/components/sidebar/sidebar';
 import { Meta, Title } from '@angular/platform-browser';
 import { PageService } from '../../../core/services/page-service';
 
 @Component({
   selector: 'app-okno-id-page',
-  imports: [OknoIdBlock, Sidebar],
+  imports: [OknoIdBlock ],
   templateUrl: './okno-id-page.html',
-  styleUrl: './okno-id-page.css',
 })
 export class OknoIdPage {
   public readonly Current = signal<OknoId | null>(null);

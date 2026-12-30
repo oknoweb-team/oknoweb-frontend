@@ -3,16 +3,14 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Block } from '../../../shared/components/block/block';
 import { Button } from '../../../shared/components/button/button';
-import { Sidebar } from '../../../shared/components/sidebar/sidebar';
 import { Router } from '@angular/router';
 import { OknowebService } from '../../../core/oknoweb-service';
 import { PageService } from '../../../core/services/page-service';
 
 @Component({
   selector: 'app-okno-id-login',
-  imports: [FormsModule, CommonModule, Block, Button, Sidebar],
+  imports: [FormsModule, CommonModule, Block, Button ],
   templateUrl: './okno-id-login.html',
-  styleUrl: './okno-id-login.css',
 })
 export class OknoIdLogin {
   private oknowebService  = inject(OknowebService);

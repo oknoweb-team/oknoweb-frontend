@@ -4,13 +4,12 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { PanelSubmitCard } from '../panel-submit-card/panel-submit-card';
 import { Button } from '../../../../shared/components/button/button';
-import { Block } from '../../../../shared/components/block/block';
 import { PanelPage } from '../../panel-page';
 import { SubmitInfo } from '../../../../core/models/submit.model';
 
 @Component({
   selector: 'app-panel-submit',
-  imports: [Block, Button, CommonModule, FormsModule, PanelSubmitCard],
+  imports: [Button, CommonModule, FormsModule, PanelSubmitCard],
   templateUrl: './panel-submit.html',
 })
 export class PanelSubmit extends PanelPage {

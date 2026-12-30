@@ -24,7 +24,6 @@ type OknoIdForm = FormGroup<{
   selector: 'app-okno-id-editor',
   imports: [CommonModule, ReactiveFormsModule, Button, Block],
   templateUrl: './okno-id-editor.html',
-  styleUrl: './okno-id-editor.css',
 })
 export class OknoIdEditor {
   @Input() public oknoId!: OknoId;

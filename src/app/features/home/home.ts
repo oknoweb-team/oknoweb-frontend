@@ -1,16 +1,14 @@
-import { Component, Inject, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Button } from '../../shared/components/button/button';
 import { Block } from '../../shared/components/block/block';
-import { DOCUMENT } from '@angular/common';
 import { SubmitService } from '../../core/services/submit-service';
 import { SubmitInfo } from '../../core/models/submit.model';
 import { SubmissionsLine } from '../okno-submit/submissions-line/submissions-line';
-import { Sidebar } from '../../shared/components/sidebar/sidebar';
 import { PageService } from '../../core/services/page-service';
 
 @Component({
   selector: 'app-home',
-  imports: [Button, Block, SubmissionsLine, Sidebar],
+  imports: [Button, Block, SubmissionsLine ],
   templateUrl: './home.html',
   styles: [],
 })

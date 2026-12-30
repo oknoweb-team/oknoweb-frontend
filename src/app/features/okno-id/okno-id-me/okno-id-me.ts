@@ -1,7 +1,4 @@
 import { Component, inject, signal } from '@angular/core';
-import { Block } from '../../../shared/components/block/block';
-import { Sidebar } from '../../../shared/components/sidebar/sidebar';
-import { Button } from '../../../shared/components/button/button';
 import { OknoIdBlock } from '../okno-id/okno-id-block';
 import { OknoIdEditor } from '../okno-id-editor/okno-id-editor';
 import { OknoIdCardDownload } from '../okno-id-card-download/okno-id-card-download';
@@ -10,9 +7,8 @@ import { PageService } from '../../../core/services/page-service';
 
 @Component({
   selector: 'app-okno-id-me',
-  imports: [Block, Button, Sidebar, OknoIdBlock, OknoIdEditor, OknoIdCardDownload],
+  imports: [OknoIdBlock, OknoIdEditor, OknoIdCardDownload],
   templateUrl: './okno-id-me.html',
-  styleUrl: './okno-id-me.css',
 })
 export class OknoIdMe {
   public Loading = signal(true);

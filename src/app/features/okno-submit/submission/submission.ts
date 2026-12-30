@@ -3,14 +3,13 @@ import { SubmitInfo } from '../../../core/models/submit.model';
 import { SubmissionReviews } from '../submission-reviews/submission-reviews';
 import { SubmitService } from '../../../core/services/submit-service';
 import { toObservable } from '@angular/core/rxjs-interop';
-import { Sidebar } from '../../../shared/components/sidebar/sidebar';
 import { ImageComponent } from '../../../shared/components/image/image';
 import { Button } from '../../../shared/components/button/button';
 import { PageService } from '../../../core/services/page-service';
 
 @Component({
   selector: 'app-submission',
-  imports: [ SubmissionReviews, Sidebar, ImageComponent, Button ],
+  imports: [ SubmissionReviews, ImageComponent, Button ],
   templateUrl: './submission.html',
 })
 export class Submission {

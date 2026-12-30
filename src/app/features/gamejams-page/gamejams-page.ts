@@ -3,13 +3,11 @@ import { GameJamsService } from '../../core/services/gamejams-service';
 import { GameJam } from '../../core/models/gamejams.model';
 import { Block } from '../../shared/components/block/block';
 import { Button } from '../../shared/components/button/button';
-import { Sidebar } from '../../shared/components/sidebar/sidebar';
-import { Subject } from "rxjs";
 import { PageService } from '../../core/services/page-service';
 
 @Component({
   selector: 'app-gamejams-page',
-  imports: [Block, Button, Sidebar],
+  imports: [Block, Button ],
   templateUrl: './gamejams-page.html',
 })
 export class GamejamsPage {

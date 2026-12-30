@@ -6,7 +6,6 @@ import { Block } from '../../../shared/components/block/block';
 import type { SubmitInfo } from '../../../core/models/submit.model';
 import { SubmissionsList } from '../submissions-list/submissions-list';
 import { SubmitService } from '../../../core/services/submit-service';
-import { Sidebar } from '../../../shared/components/sidebar/sidebar';
 import { PageService } from '../../../core/services/page-service';
 
 export enum SortingType {
@@ -15,7 +14,7 @@ export enum SortingType {
 }
 
 @Component({
-  imports: [FormsModule, SubmissionsList, Block, RouterModule, CommonModule, Sidebar],
+  imports: [FormsModule, SubmissionsList, Block, RouterModule, CommonModule ],
   selector: 'app-submissions',
   templateUrl: './submissions.html',
 })

@@ -9,7 +9,6 @@ import { Pages } from '../../../core/services/page-service';
   selector: 'app-okno-id-current',
   imports: [RouterModule],
   templateUrl: './okno-id-current.html',
-  styleUrl: './okno-id-current.css',
 })
 export class OknoIdCurrent {
   private oknoIdService = inject(OknoIdService);

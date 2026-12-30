@@ -12,7 +12,6 @@ import { RouterLink } from '@angular/router';
   selector: 'app-okno-id-block',
   imports: [Block, Button, RouterLink],
   templateUrl: './okno-id-block.html',
-  styleUrl: './okno-id-block.css',
 })
 export class OknoIdBlock {
   private oknoIdService = inject(OknoIdService);
