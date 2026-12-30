@@ -7,6 +7,7 @@ import { SubmitInfo } from '../../../core/models/submit.model';
 import { SubmitService } from '../../../core/services/submit-service';
 import { Button } from '../../../shared/components/button/button';
 import { RouterLink } from '@angular/router';
+import { NotificationsPage } from '../notifications-page/notifications-page';
 
 @Component({
   selector: 'app-okno-id-block',

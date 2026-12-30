@@ -8,6 +8,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { SubmitPayload, TagInfo } from '../../../core/models/submit.model';
 import { Button } from '../../../shared/components/button/button';
 import { PageService } from '../../../core/services/page-service';
+import { OknowebService } from '../../../core/oknoweb-service';
 
 export const tagsResolver: ResolveFn<TagInfo[]> = (
   route: ActivatedRouteSnapshot,
@@ -31,6 +32,7 @@ export class Submit {
   private router = inject(Router);
   private route  = inject(ActivatedRoute);
   private pageService = inject(PageService);
+  private oknowebService = inject(OknowebService);
 
   private data = toSignal(this.route.data) as Signal<TagsRouteData>;
 
@@ -48,7 +50,11 @@ export class Submit {
 
   ngOnInit() {
     this.pageService.setSubmitForm();
-    this.pageService.setNavigation([])
+    this.pageService.setNavigation([]);
+
+    if (this.oknowebService.oknoId()) {
+      this.author.setValue(this.oknowebService.oknoId()!.username)
+    }
   }
 
   onTagsChanged(tags: string[]):void {
@@ -56,10 +62,7 @@ export class Submit {
   }
 
   submit() {
-    if (this.name.value != null &&
-        this.link.value != null &&
-        this.additionalInfo.value != null &&
-        this.author.value != null) {
+    if (this.name.value && this.link.value && this.additionalInfo.value && this.author.value) {
 
       let payload: SubmitPayload = {
         name           : this.name.value,

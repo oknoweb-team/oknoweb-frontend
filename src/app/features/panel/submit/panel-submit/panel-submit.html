@@ -14,10 +14,13 @@
 
   <div class="flex w-full mb-4">
     <app-button preset="full bluealt2 t2" (onClick)="openPending()" class="w-full text-center">
-      <b> @if (!showVerified()) { >Pending< } @else { Pending }</b>
+      <b> @if (currentPage() === 'unverified') { >Pending< } @else { Pending }</b>
     </app-button>
     <app-button preset="full bluealt2 t2" (onClick)="openVerified()" class="w-full text-center ">
-      <b> @if (showVerified()) { >Verified< } @else { Verified }</b>
+      <b> @if (currentPage() === 'verified') { >Verified< } @else { Verified }</b>
+    </app-button>
+    <app-button preset="full bluealt2 t2" (onClick)="openTrash()" class="w-full text-center ">
+      <b> @if (currentPage() === 'rejected') { >Trash< } @else { Trash }</b>
     </app-button>
   </div>
 

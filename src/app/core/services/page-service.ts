@@ -13,7 +13,8 @@ export enum Pages {
   Panel = "panel",
   Me = "me",
   OknoId = "oknoId",
-  Login = "login"
+  Login = "login",
+  Notifications = "Notifications"
 }
 
 @Injectable({ providedIn: 'root' })
@@ -83,6 +84,12 @@ export class PageService {
     this.setBackgroundSpiderBlue();
     this.seo.set({title: "OKNOWEB // ME", description: "- YOUR OKNO_ID -"});
     this._page.set(Pages.Me)
+  }
+
+  setNotifications() {
+    this.setBackgroundSpiderBlue();
+    this.seo.set({title: "OKNOWEB // NOTIFICATIONS", description: "- YOUR NOTIFICATIONS -"});
+    this._page.set(Pages.Notifications)
   }
 
   setOknoIdPage(oknoId: OknoId) {

@@ -20,6 +20,7 @@ import { OknoIdPage } from './features/okno-id/okno-id-page/okno-id-page';
 import { OknoIdResolver } from './features/okno-id/okno-id-page/okno-id-resolver';
 import { SubmissionResolver } from './features/okno-submit/submission-page/submission-resolver';
 import { Sidebar } from './shared/components/sidebar/sidebar';
+import { NotificationsPage } from './features/okno-id/notifications-page/notifications-page';
 
 export const routes: Routes = [
   {
@@ -31,6 +32,7 @@ export const routes: Routes = [
       { path: 'submissions/:id', redirectTo: 'submit/:id', pathMatch: 'full' },
       { path: 'submissions', redirectTo: 'submit', pathMatch: 'full' },
       { path: 'home', component: Home },
+      { path: 'notifications', component: NotificationsPage },
       { path: 'manifest-prelude', component: ManifestPrelude },
       { path: 'manifest', component: Manifest },
       { path: 'login', component: OknoIdLogin },

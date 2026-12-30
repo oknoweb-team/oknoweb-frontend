@@ -4,10 +4,11 @@ import { OknoIdEditor } from '../okno-id-editor/okno-id-editor';
 import { OknoIdCardDownload } from '../okno-id-card-download/okno-id-card-download';
 import { OknowebService } from '../../../core/oknoweb-service';
 import { PageService } from '../../../core/services/page-service';
+import { NotificationsPage } from '../notifications-page/notifications-page';
 
 @Component({
   selector: 'app-okno-id-me',
-  imports: [OknoIdBlock, OknoIdEditor, OknoIdCardDownload],
+  imports: [OknoIdBlock, OknoIdEditor, OknoIdCardDownload, NotificationsPage],
   templateUrl: './okno-id-me.html',
 })
 export class OknoIdMe {

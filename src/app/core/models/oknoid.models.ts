@@ -33,3 +33,9 @@ export interface OknoIdEdit {
   boosty: string | null,
   site: string | null,
 }
+
+export interface Notification {
+  id: number;
+  title: string;
+  body: string;
+}

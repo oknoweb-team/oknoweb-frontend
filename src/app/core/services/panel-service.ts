@@ -34,8 +34,12 @@ export class PanelService {
     return fetch(this.apiUrl + '/submissions');
   }
 
-  rejectSubmission(submissionId: string) {
-    return this.http.post(this.apiUrl + '/submissions/' + submissionId + '/reject', null);
+  rejectSubmission(submissionId: string, reason: string) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+    });
+
+    return this.http.post(this.apiUrl + '/submissions/' + submissionId + '/reject', {reason:reason}, {headers});
   }
 
   pendSubmission(submissionId: string) {

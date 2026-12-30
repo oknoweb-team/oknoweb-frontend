@@ -1,3 +1,4 @@
+<link href="https://www.nerdfonts.com/assets/css/webfont.css" rel="stylesheet" />
 <div class="font-main font-bold text-2xl mb-4 ml-4 h-full">
   @if (!oknowebService.oknoId()) {
     <div class="text-blue-500">
@@ -16,38 +17,39 @@
     </div>
   }
   @else {
-    <div class="flex text-blue-500 transition-all duration-100 hover:scale-102 hover:cursor-pointer"
-      routerLink="/me"
-      routerLinkActive="active"
-      rel="noopener noreferrer"
-    >
+    <div class="flex text-blue-500">
       <hr class="border-blue-700" />
-
-      <img
-        [src]="avatar()"
-        alt="loading..."
-        class="object-cover mt-2 mb-2 border-4 border-blue-700 h-16 md:h-full font-main font-bold text-center md:w-1/5"
-      />
-      <p class="m-2">
-        <span
-          class="inline-block  hover:text-blue-400"
-          >
-            @if (opened()) {
-              >
-            }
-            OKNO_ID:
-            <br>
-            <span>
-              @if (Current()!.username) {
-                {{Current()!.username}}
-              }
-              @else {
-                {{Current()!.first_name}}
-              }
-            </span>
-          </span
+      <div class="flex transition-all duration-100 hover:scale-102 hover:cursor-pointer w-full"
+        routerLink="/me"
+        routerLinkActive="active"
+        rel="noopener noreferrer"
         >
-      </p>
+        <img
+          [src]="avatar()"
+          alt="loading..."
+          class="object-cover mt-2 mb-2 border-4 border-blue-700 h-20 aspect-square"
+        />
+        <p class="m-2">
+          <span
+            class="inline-block  hover:text-blue-400"
+            >
+              @if (opened()) {
+                >
+              }
+              OKNO_ID:
+              <br>
+              <span>
+                @if (Current()!.username) {
+                  {{Current()!.username}}
+                }
+                @else {
+                  {{Current()!.first_name}}
+                }
+              </span>
+            </span
+          >
+        </p>
+      </div>
       <hr class="border-blue-700" />
     </div>
   }

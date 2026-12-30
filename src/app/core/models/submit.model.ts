@@ -53,4 +53,4 @@ export interface SubmissionReview {
   rating: number;
 }
 
-export type SubmitStatus = "unverified" | "pending" | "reviewed";
+export type SubmitStatus = "unverified" | "verified" | "rejected";

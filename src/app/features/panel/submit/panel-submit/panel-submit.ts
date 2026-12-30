@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { PanelSubmitCard } from '../panel-submit-card/panel-submit-card';
 import { Button } from '../../../../shared/components/button/button';
 import { PanelPage } from '../../panel-page';
-import { SubmitInfo } from '../../../../core/models/submit.model';
+import { SubmitInfo, SubmitStatus } from '../../../../core/models/submit.model';
 
 @Component({
   selector: 'app-panel-submit',
@@ -16,15 +16,17 @@ export class PanelSubmit extends PanelPage {
   private _loading = signal(false);
   readonly loading = this._loading.asReadonly();
 
-  private _showVerified = signal(false);
-  readonly showVerified = this._showVerified.asReadonly();
+  private _currentPage = signal<SubmitStatus>("verified");
+  readonly currentPage = this._currentPage.asReadonly();
 
   error = computed(() => this._error);
 
   selectedSubmissions = computed(() =>
   {
-    if (this.showVerified()) return this.verifiedSubmissions();
-    return this.unverifiedSubmissions();
+    if (this.currentPage() == 'verified') return this.verifiedSubmissions();
+    if (this.currentPage() == 'unverified') return this.unverifiedSubmissions();
+
+    return this.trash();
   })
 
   private _verified = signal<SubmitInfo[]>([]);
@@ -33,13 +35,28 @@ export class PanelSubmit extends PanelPage {
   private _unverified = signal<SubmitInfo[]>([]);
   readonly unverifiedSubmissions = this._unverified.asReadonly();
 
+  private _trash = signal<SubmitInfo[]>([]);
+  readonly trash = this._trash.asReadonly();
+
   private _error: string | null = null;
 
   private route = inject(ActivatedRoute);
 
-  constructor(@Inject(DOCUMENT) private document: Document) {
+  constructor() {
     super();
-    this._showVerified.set(this.route.snapshot.queryParamMap.keys.includes("verified"));
+
+    this._currentPage.set('unverified')
+
+    if (this.route.snapshot.queryParamMap.has("page")) {
+      let page = this.route.snapshot.queryParamMap.get("page");
+
+      if (page == 'verified') {
+        this._currentPage.set('verified')
+      }
+      if (page == 'rejected') {
+        this._currentPage.set('rejected')
+      }
+    }
   }
 
   protected override validationPassed(): void {
@@ -47,12 +64,17 @@ export class PanelSubmit extends PanelPage {
   }
 
   openPending() {
-    this._showVerified.set(false);
+    this._currentPage.set("unverified");
     this.updateUrl();
   }
 
   openVerified() {
-    this._showVerified.set(true);
+    this._currentPage.set("verified");
+    this.updateUrl();
+  }
+
+  openTrash() {
+    this._currentPage.set("rejected");
     this.updateUrl();
   }
 
@@ -62,8 +84,11 @@ export class PanelSubmit extends PanelPage {
       .then(r => { if (!r.ok) throw new Error(r.status + ''); return r.json(); })
       .then((data: SubmitInfo[]) => {
         data = [...data].sort((a, b) => Number(a.id) - Number(b.id));
+
         this._unverified.set(data.filter(s => s.status === 'unverified'));
-        this._verified.set(data.filter(s => s.status !== 'unverified'));
+        this._verified.set(data.filter(s => s.status === 'verified'));
+        this._trash.set(data.filter(s => s.status === 'rejected'));
+
         this._loading.set(false);
       })
       .catch(e => {
@@ -73,8 +98,18 @@ export class PanelSubmit extends PanelPage {
   }
 
   private updateUrl() {
+    let param = "unverified";
+
+    if (this.currentPage() == 'verified') {
+      param = 'verified';
+    }
+
+    if (this.currentPage() == 'rejected') {
+      param = 'rejected';
+    }
+
     this.router.navigate([], {
-      queryParams: this._showVerified() ? {"verified": ""} : {},
+      queryParams: { "page": param },
       queryParamsHandling: "replace"
     })
   }

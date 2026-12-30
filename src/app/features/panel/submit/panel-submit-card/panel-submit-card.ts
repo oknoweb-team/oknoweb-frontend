@@ -44,7 +44,7 @@ export class PanelSubmitCard {
   }
 
   reject() {
-    this.panelService.rejectSubmission(this.submission.id).subscribe(o => this.changed.emit());
+    this.panelService.rejectSubmission(this.submission.id, "FUCK YOU").subscribe(o => this.changed.emit());
   }
 
   edit() {
