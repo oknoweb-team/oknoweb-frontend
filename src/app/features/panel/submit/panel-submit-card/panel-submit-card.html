@@ -1,6 +1,6 @@
 <div class="mx-1 outline-4 outline-blue-600 bg-white">
   <div class="p-4">
-    @if (!editMode) {
+    @if (!editMode && !rejectMode()) {
       <div class="font-main text-3xl text-left mb-2 grid grid-cols-[70%_30%]">
         <div>
           <b> Id: </b> {{submission.id}}
@@ -31,13 +31,13 @@
             <div class="flex-1"><app-button preset="t2 pinkalt2" customProperties="w-full" style="display:block;width:100%;height:100%" (click)="reject()"> Reject </app-button></div>
           }
           @else {
-            <div class="flex-1"><app-button preset="t2 pinkalt2" customProperties="w-full" style="display:block;width:100%;height:100%" (click)="reject()"> Delete</app-button></div>
+            <div class="flex-1"><app-button preset="t2 pinkalt2" customProperties="w-full" style="display:block;width:100%;height:100%" (click)="reject()"> Trash </app-button></div>
           }
           <div class="flex-1"><app-button preset="t2 blue" customProperties="w-full" style="display:block;width:100%;height:100%" (click)="edit()"> Edit </app-button></div>
         </div>
       </div>
     }
-    @else {
+    @else if(editMode){
       <div class="mb-3">
         <div class="text-center text-3xl font-main font-bold text-blue-500 mb-2"> Редактирование сабмита {{submission.id}}</div>
         <input
@@ -115,6 +115,21 @@
           <b> discard </b>
         </button>
       </div>
+    }
+    @else if(rejectMode()) {
+      <div class="text-center font-main font-bold text-3xl">
+        Прошу, опишите причину Reject-a
+      </div>
+      <textarea
+        id="rejectReason"
+        type="text"
+        [formControl]="rejectReason"
+        [maxLength]="450"
+        rows="6"
+        placeholder="Причина реджекта"
+        class="bg-white text-blue-700 font-main text-2xl md:text-[2vw] text-center border-4 3xl:border-8 border-pink-400 focus:ring-0 focus:outline-2 focus:outline-pink-400 font-bold w-full mb-2 3xl:mb-8"
+      ></textarea>
+      <app-button preset="bluealt2 scale full" (click)="submitReject()">submit reject</app-button>
     }
   </div>
 

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
+import { Component, EventEmitter, inject, Input, Output, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Button } from '../../../../shared/components/button/button';
 import { TagSelector } from '../../../okno-submit/tag-selector/tag-selector';
@@ -25,6 +25,9 @@ export class PanelSubmitCard {
   editAuthorId = new FormControl("");
   editTags: string[] = [];
 
+  rejectMode = signal(false);
+  rejectReason = new FormControl("Sorry... but")
+
   private panelService: PanelService = inject(PanelService);
 
   ngOnInit() {
@@ -44,7 +47,13 @@ export class PanelSubmitCard {
   }
 
   reject() {
-    this.panelService.rejectSubmission(this.submission.id, "FUCK YOU").subscribe(o => this.changed.emit());
+    this.rejectMode.set(true);
+  }
+
+  submitReject() {
+    if (this.rejectReason.value) {
+      this.panelService.rejectSubmission(this.submission.id, this.rejectReason.value).subscribe(o => this.changed.emit());
+    }
   }
 
   edit() {
