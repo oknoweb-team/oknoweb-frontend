@@ -2,11 +2,10 @@ import { Component, inject, signal } from "@angular/core";
 import { Notification } from "../../../core/models/oknoid.models";
 import { OknoIdService } from "../../../core/services/oknoid-service";
 import { PageService } from "../../../core/services/page-service";
-import { Button } from "../../../shared/components/button/button";
 import { Block } from "../../../shared/components/block/block";
 
 @Component({
-  imports: [Button, Block],
+  imports: [Block],
   selector: 'app-notifications-page',
   templateUrl: './notifications-page.html',
 })
@@ -22,13 +21,14 @@ export class NotificationsPage {
   ngOnInit() {
     this.pageService.setNotifications();
 
-    this.oknoIdService.getNotificationsNew().subscribe((data) => this.notificationsNew.set(data))
+    this.oknoIdService.getNotificationsNew().subscribe((data) => this.notificationsNew.set(data.reverse()))
     this.oknoIdService.getNotifications().subscribe((data) => {
       let other:Notification[] = []
       for (let n of data) {
         if (!this.notificationsNew().some(x => x.id == n.id)) {
           other.push(n);
         }
+        other.reverse();
       }
       this.notificationsOther.set(other)
     })

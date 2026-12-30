@@ -10,7 +10,7 @@
     <div class="flex w-full justify-center px-4 pt-3 font-bold">
       <app-button preset="full bluealt2" (onClick)="expand()" class="w-full"> <<< </app-button>
     </div>
-    <div class="mb-4 text-nowrap border-b-4 border-pink-500 pb-4 mx-4">
+    <div class="mb-2 text-nowrap border-b-4 border-pink-500 pb-4 mx-4">
       <div class="block font-main font-bold pt-4">
         <app-button
           (click)="home()"
@@ -49,7 +49,7 @@
       </div>
     </div>
 
-    <div class="w-full mt-4">
+    <div class="w-full">
       @for (item of this.pageService.navigation(); track $index) {
       <div class="w-full flex justify-left mx-4">
         <app-button
@@ -151,7 +151,7 @@
           </div>
 
           @if (this.pageService.navigation().length > 0) {
-            <div class="mt-4 mx-4 border-b-4 border-pink-500 pb-4 mb-4">
+            <div class="mx-4 border-b-4 border-pink-500 pb-4 mb-4">
               @for (item of this.pageService.navigation(); track $index) {
               <app-button
                 (click)="scrollToSection(item[1])"

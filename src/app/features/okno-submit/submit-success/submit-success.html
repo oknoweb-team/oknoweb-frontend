@@ -1,63 +1,64 @@
 @if (this.id != "invalid") {
-
-<app-block color="[#000555]" class="md:m-[20vw]">
-  <div class="font-main text-[#000555] text-center font-bold mb-5 mt-5">
-    <p class="text-5xl md:text-7xl">Поздравляем!</p>
-    <br />
-    <p class="text-4xl md:text-5xl">
-      Сабмит уже у нас.
+<div class="mx-4">
+  <app-block color="[#000555]">
+    <div class="font-main text-[#000555] text-center font-bold mb-5 mt-5">
+      <p class="text-5xl md:text-7xl">Поздравляем!</p>
       <br />
-    </p>
-    <p>
-    </p>
+      <p class="text-4xl md:text-5xl">
+        Сабмит уже у нас.
+        <br />
+      </p>
+      <p>
+      </p>
 
-    <br />
-    <p class="text-2xl md:text-4xl pb-4">
-      Он стал {{this.id}}-ой заявкой на OknoSubmit!
-      Как только мы одобрим сабмит, он появится
-      <a
-        class="inline-block transition-all duration-100 hover:scale-102  text-pink-500 hover:cursor-pointer hover:text-pink-400 "
-        routerLink="/submissions"
-        target="_blank"
-        >здесь</a
-      >
-    </p>
-    <hr />
-    <div class="text-2xl md:text-4xl pt-4 pb-4">
-      Принятые сабмиты участвуют в рулетке на стримах по OknoSubmit.
-      <br>
-      А также на сабмиты снимают обзоры люди из нашего комьюнити.
-      <br>
-      Весь контент по сабмиту прикрепляется к его карточке.
+      <br />
+      <p class="text-2xl md:text-4xl pb-4">
+        Он стал {{this.id}}-ой заявкой на OknoSubmit!
+        Как только мы одобрим сабмит, он появится
+        <a
+          class="inline-block transition-all duration-100 hover:scale-102  text-pink-500 hover:cursor-pointer hover:text-pink-400 "
+          routerLink="/submissions"
+          target="_blank"
+          >здесь</a
+        >
+      </p>
+      <hr />
+      <div class="text-2xl md:text-4xl pt-4 pb-4">
+        Принятые сабмиты участвуют в рулетке на стримах по OknoSubmit.
+        <br>
+        А также на сабмиты снимают обзоры люди из нашего комьюнити.
+        <br>
+        Весь контент по сабмиту прикрепляется к его карточке.
+        <br />
+
+      </div>
+
+      <hr>
+      <div class="text-2xl md:text-4xl pt-4">
+
+        Все уведомления о стримах, контенте сообщества здесь
+        <br>
+        <a
+          class="inline-block transition-all duration-100 hover:scale-102  text-pink-500 hover:cursor-pointer hover:text-pink-400 "
+          href="https://telegram.me/oknogmdv"
+          target="_blank"
+          >t.me/oknogmdv
+        </a>
+      </div>
+
       <br />
 
+      <app-button preset="full pinkalt2 t2" routeLink="/home">на главную</app-button>
     </div>
-
-    <hr>
-    <div class="text-2xl md:text-4xl pt-4">
-
-      Все уведомления о стримах, контенте сообщества здесь
-      <br>
-      <a
-        class="inline-block transition-all duration-100 hover:scale-102  text-pink-500 hover:cursor-pointer hover:text-pink-400 "
-        href="https://telegram.me/oknogmdv"
-        target="_blank"
-        >t.me/oknogmdv
-      </a>
+  </app-block>
+</div>
+  }
+  @else {
+  <app-block>
+    <div class="text-4xl text-center">
+      <b>
+        Invalid submit ID
+      </b>
     </div>
-
-    <br />
-
-    <app-button preset="full pinkalt2 t2" routeLink="/home">на главную</app-button>
-  </div>
-</app-block>
-}
-@else {
-<app-block>
-  <div class="text-4xl text-center">
-    <b>
-      Invalid submit ID
-    </b>
-  </div>
-</app-block>
-}
+  </app-block>
+  }
