@@ -17,16 +17,19 @@ export class PanelSubmitCard {
 
   editMode: boolean = false;
 
-  editName = new FormControl("");
-  editLink = new FormControl("");
+  editName           = new FormControl("");
+  editLink           = new FormControl("");
   editAdditionalInfo = new FormControl("");
-  editAuthor = new FormControl("");
-  editDate = new FormControl("");
-  editAuthorId = new FormControl("");
+  editAuthor         = new FormControl("");
+  editDate           = new FormControl("");
+  editAuthorId       = new FormControl("");
+
   editTags: string[] = [];
 
-  rejectMode = signal(false);
+  rejectMode   = signal(false);
   rejectReason = new FormControl("Sorry... but")
+
+  deleteMode = signal(false);
 
   private panelService: PanelService = inject(PanelService);
 
@@ -54,6 +57,22 @@ export class PanelSubmitCard {
     if (this.rejectReason.value) {
       this.panelService.rejectSubmission(this.submission.id, this.rejectReason.value).subscribe(o => this.changed.emit());
     }
+  }
+
+  cancelReject() {
+    this.rejectMode.set(false);
+  }
+
+  delete() {
+    this.deleteMode.set(true);
+  }
+
+  submitDelete() {
+    this.panelService.deleteSubmission(this.submission.id).subscribe(o => this.changed.emit());
+  }
+
+  cancelDelete() {
+    this.deleteMode.set(false)
   }
 
   edit() {

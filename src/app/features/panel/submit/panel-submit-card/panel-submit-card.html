@@ -27,11 +27,20 @@
         </div>
         <div class="flex flex-col gap-2 h-full">
           @if (submission.status === "unverified") {
-            <div class="flex-1"><app-button preset="t2 green" customProperties="w-full" style="display:block;width:100%;height:100%" (click)="approve()"> Approve </app-button></div>
-            <div class="flex-1"><app-button preset="t2 pinkalt2" customProperties="w-full" style="display:block;width:100%;height:100%" (click)="reject()"> Reject </app-button></div>
+            <app-button preset="t2 green" customProperties="w-full" style="display:block;width:100%;height:100%" (click)="approve()"> Approve </app-button>
+            <app-button preset="t2 pinkalt2" customProperties="w-full" style="display:block;width:100%;height:100%" (click)="reject()"> Reject </app-button>
           }
-          @else {
-            <div class="flex-1"><app-button preset="t2 pinkalt2" customProperties="w-full" style="display:block;width:100%;height:100%" (click)="reject()"> Trash </app-button></div>
+          @else if (submission.status === "verified") {
+            <app-button preset="t2 pinkalt2" customProperties="w-full" style="display:block;width:100%;height:100%" (click)="reject()"> Trash </app-button>
+          }
+          @else if (submission.status === "rejected") {
+            @if (!deleteMode()) {
+              <app-button preset="t2 pinkalt2" customProperties="w-full" style="display:block;width:100%;height:100%" (click)="delete()"> DELETE </app-button>
+            }
+            @else {
+              <app-button preset="full t2 pinkalt2" class="w-full h-1/2" (click)="submitDelete()"> SURE. </app-button>
+              <app-button preset="full t2 pinkalt2" class="w-full h-1/2" (click)="cancelDelete()"> no. </app-button>
+            }
           }
           <div class="flex-1"><app-button preset="t2 blue" customProperties="w-full" style="display:block;width:100%;height:100%" (click)="edit()"> Edit </app-button></div>
         </div>
@@ -118,7 +127,7 @@
     }
     @else if(rejectMode()) {
       <div class="text-center font-main font-bold text-3xl">
-        Прошу, опишите причину Reject-a
+        Прошу, обоснуйте Reject
       </div>
       <textarea
         id="rejectReason"
@@ -130,6 +139,7 @@
         class="bg-white text-blue-700 font-main text-2xl md:text-[2vw] text-center border-4 3xl:border-8 border-pink-400 focus:ring-0 focus:outline-2 focus:outline-pink-400 font-bold w-full mb-2 3xl:mb-8"
       ></textarea>
       <app-button preset="bluealt2 scale full" (click)="submitReject()">submit reject</app-button>
+      <app-button preset="bluealt2 scale full" (click)="cancelReject()">cancel</app-button>
     }
   </div>
 

@@ -42,6 +42,10 @@ export class PanelService {
     return this.http.post(this.apiUrl + '/submissions/' + submissionId + '/reject', {reason:reason}, {headers});
   }
 
+  deleteSubmission(submissionId: string) {
+    return this.http.delete(this.apiUrl + '/submissions/' + submissionId);
+  }
+
   pendSubmission(submissionId: string) {
     return this.http.post(this.apiUrl + '/submissions/' + submissionId + '/pend', null);
   }
@@ -112,5 +116,4 @@ export class PanelService {
   rejectEdit(id: number) {
     return this.http.post("api/panel/edit_requests/" + id+"/reject", null)
   }
-
 }
