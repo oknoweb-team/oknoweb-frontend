@@ -129,7 +129,7 @@ export class PageService {
   }
 
   setSubmit() {
-    this.setBackgroundSpider();
+    this.setBackgroundMelted();
     this.seo.set({title: "OKNOWEB // SUBMIT", description: "-SUBMISSIONS PAGE-"});
     this._page.set(Pages.Submit)
   }

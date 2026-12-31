@@ -20,6 +20,8 @@ export class Submission {
 
   public screenshots = signal<string[]>([]);
 
+  public screenshotsForMobile = signal<string[]>([]);
+
   public horizontalObservable = toObservable(this.isHorizontal);
 
   private submitService = inject(SubmitService);

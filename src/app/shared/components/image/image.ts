@@ -14,7 +14,7 @@ export class ImageComponent implements OnDestroy {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly injector = inject(Injector);
 
-  show(src: string, alt = 'image'): void {
+  show(title:string, current: number, images:string[], alt = 'image'): void {
     if (!isPlatformBrowser(this.platformId)) return;   // never run on server/hydration
 
     const overlay = this.injector.get(Overlay);        // resolved at click time
@@ -30,7 +30,9 @@ export class ImageComponent implements OnDestroy {
     const ref = this.overlayRef.attach(
       new ComponentPortal(ImageLightboxContentComponent, null, this.injector)
     );
-    ref.setInput('src', src);
+    ref.setInput('title', title);
+    ref.setInput('curren', current);
+    ref.setInput('images', images);
     ref.setInput('alt', alt);
     ref.instance.closed.subscribe(() => this.close());
     this.overlayRef.backdropClick().subscribe(() => this.close());
