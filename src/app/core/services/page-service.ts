@@ -1,4 +1,4 @@
-import { DOCUMENT, Inject, inject, Injectable, signal } from "@angular/core";
+import { computed, DOCUMENT, Inject, inject, Injectable, signal } from "@angular/core";
 import { Router } from "@angular/router";
 import { SeoService } from "./seo-service";
 import { OknoId } from "../models/oknoid.models";
@@ -17,18 +17,30 @@ export enum Pages {
   Notifications = "Notifications"
 }
 
+export interface PageModel {
+  title: string;
+  description: string;
+  image: string | null;
+}
+
 @Injectable({ providedIn: 'root' })
 export class PageService {
   private router: Router  = inject(Router);
   private seo: SeoService = inject(SeoService);
-
-  private currentBackground = "";
 
   private _navigation = signal<[string, string][]>([]);
   public navigation = this._navigation.asReadonly()
 
   private _page = signal<Pages>(Pages.Home);
   public page = this._page.asReadonly();
+
+  public readonly currentPageHistory = signal(0);
+  public readonly pageHistory        = signal<string[]>([])
+
+  private switching: boolean = false;
+
+  public readonly canNext     = computed<boolean>(() => this.currentPageHistory() < this.pageHistory().length-1)
+  public readonly canPrevious = computed<boolean>(() => this.currentPageHistory() > 0)
 
   private readonly bgMain       = "bg.webp";
   private readonly bgSpider     = "spider.webp";
@@ -37,6 +49,23 @@ export class PageService {
   private readonly bgMeltedPink = "bgmeltedpink.webp";
 
   constructor(@Inject(DOCUMENT) private document: Document) { }
+
+  next() {
+    if (this.canNext()) {
+      this.switching = true;
+      let page = this.currentPageHistory() + 1;
+      this.currentPageHistory.set(page);
+      this.router.navigate([this.pageHistory()[this.currentPageHistory()]])
+    }
+  }
+
+  previous() {
+    if (this.canPrevious()) {
+      this.switching = true;
+      this.currentPageHistory.set(this.currentPageHistory()-1);
+      this.router.navigate([this.pageHistory()[this.currentPageHistory()]])
+    }
+  }
 
   setNavigation(navigation: [string, string][]) {
     this._navigation.set(navigation)
@@ -74,21 +103,36 @@ export class PageService {
     this.router.navigate([`/jams`]);
   }
 
+  setPage(page: PageModel) {
+    this.seo.set({ title: page.title, description: page.description, image: page.image!, url:this.router.url })
+
+    if (!this.switching && this.pageHistory()[this.pageHistory().length-1] != this.router.url) {
+      if (this.currentPageHistory() != this.pageHistory().length) {
+        this.pageHistory.set(this.pageHistory().slice(0, this.currentPageHistory()+1))
+      }
+
+      this.pageHistory().push(this.router.url);
+      this.currentPageHistory.set(this.pageHistory().length - 1);
+    }
+
+    if (this.switching) {
+      this.switching = false;
+    }
+  }
+
   setJamsPage() {
     this.setBackgroundSpiderBlue()
-    this._page.set(Pages.Home)
-    this.seo.set({ title: "OKNOWEB // JAMS", description: "- OKNO GAME JAMS PAGE -" })
+    this.setPage({ title: "OKNOWEB // JAMS", description: "- OKNO GAME JAMS PAGE -", image: null})
   }
 
   setOknoIdMe() {
     this.setBackgroundSpiderBlue();
-    this.seo.set({title: "OKNOWEB // ME", description: "- YOUR OKNO_ID -"});
-    this._page.set(Pages.Me)
+    this.setPage({ title: "OKNOWEB // ME", description: "- YOUR OKNO_ID -", image:"" });
   }
 
   setNotifications() {
     this.setBackgroundSpiderBlue();
-    this.seo.set({title: "OKNOWEB // NOTIFICATIONS", description: "- YOUR NOTIFICATIONS -"});
+    this.setPage({title: "OKNOWEB // NOTIFICATIONS", description: "- YOUR NOTIFICATIONS -", image:null});
     this._page.set(Pages.Notifications)
   }
 
@@ -98,13 +142,7 @@ export class PageService {
     const title = `OKNOWEB // OKNO_ID ${oknoId.username ?? oknoId.first_name}`;
     const avatar = `https://oknoweb.ru/api/v2/user/${oknoId.id}/avatar`;
 
-    this.seo.set({
-      title: title,
-      description: oknoId.bio || "",
-      image: avatar,
-    })
-
-    this._page.set(Pages.OknoId)
+    this.setPage({ title: title, description: oknoId.bio || "", image:avatar });
   }
 
   setSubmitPage(submitInfo: SubmitInfo) {
@@ -112,44 +150,37 @@ export class PageService {
     const title = `OKNOWEB // ${submitInfo.name}`;
     const avatar = `https://oknoweb.ru/api/submissions/${submitInfo.id}/cover_horizontal`;
 
-    this.seo.set({title: title, description: submitInfo.additionalInfo, image: avatar});
-    this._page.set(Pages.Submit)
+    this.setPage({ title: title, description: submitInfo.additionalInfo, image:avatar });
   }
 
   setHome() {
     this.setBackgroundMain();
-    this.seo.set({title: "OKNOWEB // HOME", description: "-OKNOWEB HOME PAGE-"});
-    this._page.set(Pages.Home)
+    this.setPage({ title: "OKNOWEB // HOME", description: "-OKNOWEB HOME PAGE-", image:""});
   }
 
   setPanel() {
     this.setBackgroundMain();
-    this.seo.set({title:"OKNOWEB // PANEL", description:"secret page... nobody should know about it"})
-    this._page.set(Pages.Panel)
+    this.setPage({ title: "OKNOWEB // PANEL", description: "secret page... nobody should know about it", image:""});
   }
 
   setSubmit() {
     this.setBackgroundMelted();
-    this.seo.set({title: "OKNOWEB // SUBMIT", description: "-SUBMISSIONS PAGE-"});
-    this._page.set(Pages.Submit)
+    this.setPage({ title: "OKNOWEB // SUBMIT", description: "-SUBMISSIONS PAGE-", image:""});
   }
 
   setSubmitForm() {
-    this.router.navigate(['/submit/form']);
-    this.seo.set({title: "OKNOWEB // SUBMIT FORM", description: "* OKNO SUBMIT FORM PAGE *"});
-    this._page.set(Pages.SubmitForm)
+    this.setBackgroundMain()
+    this.setPage({ title: "OKNOWEB // SUBMIT FORM", description: "* OKNO SUBMIT FORM PAGE *", image:""});
   }
 
   setManifestPrelude() {
     this.setBackgroundSpider();
-    this.seo.set({title: "OKNOWEB // МАНИФЕСТ // ПРЕЛЮДИЯ", description: "-ПРЕЛЮДИЯ К МАНИФЕСТУ OKNO-"});
-    this._page.set(Pages.Manifest)
+    this.setPage({ title: "OKNOWEB // МАНИФЕСТ // ПРЕЛЮДИЯ", description: "-ПРЕЛЮДИЯ К МАНИФЕСТУ OKNO-", image:""});
   }
 
   setManifest() {
     this.setBackgroundSpider();
-    this.seo.set({title: "OKNOWEB // МАНИФЕСТ", description: "-МАНИФЕСТ OKNO-"});
-    this._page.set(Pages.Manifest)
+    this.setPage({ title: "OKNOWEB // МАНИФЕСТ ", description: "-МАНИФЕСТ OKNO-", image:""});
   }
 
   setMe() {
@@ -160,8 +191,7 @@ export class PageService {
 
   setLogin() {
     this.setBackgroundSpider();
-    this.seo.set({title:"OKNOWEB // LOGIN", description: "LOG INTO YOUR OKNO_ID HERE"})
-    this._page.set(Pages.Login)
+    this.setPage({ title: "OKNOWEB // LOGIN", description: "-ВЫ ВХОДИТЕ В СВОЙ OKNO_ID ТУТ ЗДЕСЬ-", image:""});
   }
 
   setBackgroundMain() {

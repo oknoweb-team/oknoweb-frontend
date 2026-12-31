@@ -1,5 +1,5 @@
-import { Component, computed, inject, Inject, Signal } from '@angular/core';
-import { ActivatedRoute, ActivatedRouteSnapshot, ResolveFn, Router, RouterStateSnapshot } from '@angular/router';
+import { Component, computed, inject, Signal } from '@angular/core';
+import { ActivatedRoute, ActivatedRouteSnapshot, ResolveFn, RouterStateSnapshot } from '@angular/router';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Block } from '../../../shared/components/block/block';
 import { SubmitService } from '../../../core/services/submit-service';
@@ -7,8 +7,8 @@ import { TagSelector } from '../tag-selector/tag-selector';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { SubmitPayload, TagInfo } from '../../../core/models/submit.model';
 import { Button } from '../../../shared/components/button/button';
-import { PageService } from '../../../core/services/page-service';
 import { OknowebService } from '../../../core/oknoweb-service';
+import { Page } from '../../page';
 
 export const tagsResolver: ResolveFn<TagInfo[]> = (
   route: ActivatedRouteSnapshot,
@@ -28,11 +28,10 @@ export interface TagsRouteData
   imports: [Button, Block, TagSelector, ReactiveFormsModule ],
   templateUrl: './submit.html',
 })
-export class Submit {
-  private router = inject(Router);
+export class Submit extends Page {
   private route  = inject(ActivatedRoute);
-  private pageService = inject(PageService);
   private oknowebService = inject(OknowebService);
+  private submitService = inject(SubmitService)
 
   private data = toSignal(this.route.data) as Signal<TagsRouteData>;
 
@@ -46,9 +45,7 @@ export class Submit {
 
   submitAccepted: boolean = false;
 
-  constructor(private submitService: SubmitService) {}
-
-  ngOnInit() {
+  protected override init(): void {
     this.pageService.setSubmitForm();
     this.pageService.setNavigation([]);
 

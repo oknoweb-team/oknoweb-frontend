@@ -30,6 +30,8 @@ export class Button {
     let widthClasses: string[] = [];
     let otherClasses: string[] = [];
 
+    otherClasses.push('disabled:opacity-50')
+
     let parts: string[] = this.preset.split(' ');
 
     for (let part of parts) {
@@ -65,7 +67,7 @@ export class Button {
           break;
 
         case 'bluealt2':
-          this.color = 'font-main font-bold bg-blue-600 hover:bg-blue-500 text-white active:bg-blue-700 border-2 border-blue-600 active:border-blue-700';
+          this.color = 'font-main font-bold bg-blue-600 enabled:hover:bg-blue-500 text-white enabled:active:bg-blue-700 border-2 border-blue-600 enabled:active:border-blue-700';
           break;
 
         case 'green':
@@ -116,7 +118,15 @@ export class Button {
           textClasses = ['text-[2vw]', 'md:text-[2vw]', '3xl:text-[2vw]'];
           break;
         case 'scale':
-          otherClasses.push("transition-all duration-100 hover:scale-101")
+          otherClasses.push("transition-all duration-100 enabled:hover:scale-101 enabled:active:scale-97")
+          break;
+
+        case 'scale-2':
+          otherClasses.push("transition-all duration-100 enabled:hover:scale-105 enabled:active:scale-95")
+          break;
+
+        case 'scale-3':
+          otherClasses.push("transition-all duration-100 enabled:hover:scale-110 enabled:active:scale-90")
           break;
       }
     }

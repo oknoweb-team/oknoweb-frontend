@@ -45,6 +45,22 @@ export class Sidebar {
     });
   }
 
+  canNext() {
+    return this.pageService.canNext;
+  }
+
+  canPrevious() {
+    return this.pageService.canPrevious;
+  }
+
+  nextPage() {
+    this.pageService.next();
+  }
+
+  previousPage() {
+    this.pageService.previous();
+  }
+
   pageSwitch() {
     if (!this.isHorizontal()) {
       this.hide();
