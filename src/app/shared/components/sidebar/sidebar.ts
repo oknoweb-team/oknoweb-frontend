@@ -45,24 +45,35 @@ export class Sidebar {
     });
   }
 
+  pageSwitch() {
+    if (!this.isHorizontal()) {
+      this.hide();
+    }
+  }
+
   home() {
     this.pageService.switchToHome()
+    this.pageSwitch();
   }
 
   submitForm() {
     this.pageService.switchToSubmitForm()
+    this.pageSwitch();
   }
 
   submit() {
     this.pageService.switchToSubmit()
+    this.pageSwitch();
   }
 
   manifest() {
     this.pageService.switchToManifestPrelude()
+    this.pageSwitch();
   }
 
   jams() {
     this.pageService.switchToJams()
+    this.pageSwitch();
   }
 
   ngAfterViewChecked() {
@@ -100,15 +111,16 @@ export class Sidebar {
     }
   }
 
-  expand()
-  {
+  toggleBar() {
     this.isExpanded.set(!this.isExpanded());
-    if (this.isExpanded()) {
-      this.width.set(50);
-    }
-    else {
-      this.width.set(20);
-    }
+  }
+
+  expand() {
+    this.isExpanded.set(true);
+  }
+
+  hide() {
+    this.isExpanded.set(false);
   }
 
   scrollToSection(elementId: string): void {

@@ -31,7 +31,7 @@ export class ImageComponent implements OnDestroy {
       new ComponentPortal(ImageLightboxContentComponent, null, this.injector)
     );
     ref.setInput('title', title);
-    ref.setInput('curren', current);
+    ref.setInput('default', current);
     ref.setInput('images', images);
     ref.setInput('alt', alt);
     ref.instance.closed.subscribe(() => this.close());
