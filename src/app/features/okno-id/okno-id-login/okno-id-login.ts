@@ -21,6 +21,8 @@ export class OknoIdLogin {
   public isLoading = false;
   public error = signal('');
 
+  public registration = signal(false);
+
   ngOnInit() {
     this.pageService.setNavigation([]);
     this.pageService.setLogin()
@@ -30,7 +32,7 @@ export class OknoIdLogin {
     this.isLoading = true;
     this.oknowebService.tryLogin(this.token).subscribe((result) => {
       if (result) {
-        this.router.navigate(['/me']);
+        this.pageService.switchToMe()
         this.isLoading = false;
       }
       else {
@@ -38,5 +40,9 @@ export class OknoIdLogin {
         this.isLoading = false;
       }
     });
+  }
+
+  registrationMode() {
+    this.registration.set(true)
   }
 }

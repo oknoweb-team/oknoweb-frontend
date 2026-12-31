@@ -103,6 +103,10 @@ export class PageService {
     this.router.navigate([`/jams`]);
   }
 
+  switchToMe() {
+    this.router.navigate([`/me`]);
+  }
+
   setPage(page: PageModel) {
     this.seo.set({ title: page.title, description: page.description, image: page.image!, url:this.router.url })
 
