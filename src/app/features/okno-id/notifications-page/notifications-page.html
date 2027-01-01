@@ -1,5 +1,5 @@
 <link href="https://www.nerdfonts.com/assets/css/webfont.css" rel="stylesheet" />
-<div class="text-3xl text-blue-800">
+<div class="pl-2 text-2xl md:text-3xl text-blue-800">
   // NOTIFICATIONS | NEW X{{notificationsNew().length}}
 </div>
 <div class="block px-4">
@@ -16,10 +16,10 @@
 
   @for(item of notificationsOther(); track $index) {
     <app-block>
-      <div class="font-main font-bold text-3xl mt-4 text-blue-600">
+      <div class="font-main font-bold text-2xl md:text-3xl mt-4 text-blue-600">
         <i class="nf nf-md-bell"></i> {{item.title}}
       </div>
-      <div class="font-main font-bold text-2xl mb-4">
+      <div class="font-main font-bold text-xl md:text-2xl mb-4">
         {{item.body}}
       </div>
     </app-block>
