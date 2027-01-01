@@ -71,6 +71,10 @@ export class Submit extends Page {
       this.modalOpen.set(true)
       return;
     }
+    this.confirmSubmit();
+  }
+
+  confirmSubmit() {
     if (this.name.value && this.link.value && this.additionalInfo.value && this.author.value) {
       let payload: SubmitPayload = {
         name           : this.name.value,

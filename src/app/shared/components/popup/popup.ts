@@ -18,23 +18,21 @@ import { Button } from '../button/button';
 
         <app-block
           color="pink-500"
-          class="relative z-10 w-3/4 shadow-2xl animate-[pop_0.2s_ease-out]"
+          class="relative z-10 w-full md:w-3/4 shadow-2xl animate-[pop_0.2s_ease-out]"
           (click)="$event.stopPropagation()">
 
           <div class="flex items-center justify-between border-b px-6 py-4">
             <div class="w-full text-3xl text-center">{{ title() }}</div>
           </div>
 
-          <!-- body -->
           <div class="max-h-[70vh] md:text-2xl text-center overflow-y-auto py-2">
             <ng-content></ng-content>
           </div>
 
-          <!-- footer (optional) -->
           @if (showFooter()) {
             <div class="flex w-full justify-between gap-2 border-t-2 border-blue-500 py-4">
               <app-button
-                preset="full bluealt2 scale"
+                preset="full t1 bluealt2 scale"
                 class="w-full"
                 (click)="close()">
                   Отмена
@@ -42,7 +40,7 @@ import { Button } from '../button/button';
 
               <app-button
                 (click)="confirm.emit()"
-                preset="full bluealt2 scale "
+                preset="full t1 bluealt2 scale "
                 class="w-full"
                 >
                 {{ confirmLabel() }}

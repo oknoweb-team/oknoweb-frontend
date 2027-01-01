@@ -57,14 +57,14 @@
         <app-modal
           [open]="modalOpen()"
           title="SURE?"
-          confirmLabel="Да."
+          confirmLabel="Я анонимус"
           (closed)="modalOpen.set(false)"
-          (confirm)="openLogin()">
+          (confirm)="confirmSubmit()">
             <div class="pb-2">
               Вы уверены, что вы хотите отправить <i>анонимный</i> сабмит?
             </div>
-            <div>
-              Отправляя анонимный сабмит, вы не получите уведомлений с причиной отклонения сабмита, в случае его отклонения
+            <div class="pb-4">
+              Без OknoID вы не получите уведомлений о состоянии сабмита и не узнаете причину при отклонении
             </div>
 
             @if (showRegistration()) {

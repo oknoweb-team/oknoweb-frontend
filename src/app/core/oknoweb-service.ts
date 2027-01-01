@@ -19,6 +19,7 @@ export class OknowebService {
   tryLogin(token:string): Observable<boolean> {
     return this.oknoIdService.login(token).pipe(
       map(res => {
+        this.fetchMe();
         return true;
       }),
       catchError(() => of(false))
