@@ -5,6 +5,7 @@ import { Button } from '../../../shared/components/button/button';
 import { Block } from '../../../shared/components/block/block';
 import { SubmitService } from '../../../core/services/submit-service';
 import { SeoService } from '../../../core/services/seo-service';
+import { OknowebService } from '../../../core/oknoweb-service';
 
 @Component({
   selector: 'app-submit-success',
@@ -14,9 +15,8 @@ import { SeoService } from '../../../core/services/seo-service';
 export class SubmitSuccess {
   public id: string = 'invalid';
 
-  private submitService = inject(SubmitService);
-  private router = inject(Router);
-  private seo    = inject(SeoService);
+  private seo            = inject(SeoService);
+  private oknowebService = inject(OknowebService);
 
   constructor(private route: ActivatedRoute, @Inject(DOCUMENT) private document: Document) {
     this.route.params.subscribe((params) => {

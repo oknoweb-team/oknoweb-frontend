@@ -60,17 +60,19 @@
           confirmLabel="Я анонимус"
           (closed)="modalOpen.set(false)"
           (confirm)="confirmSubmit()">
-            <div class="pb-2">
-              Вы уверены, что вы хотите отправить <i>анонимный</i> сабмит?
-            </div>
-            <div class="pb-4">
-              Без OknoID вы не получите уведомлений о состоянии сабмита и не узнаете причину при отклонении
-            </div>
-
             @if (showRegistration()) {
               <app-okno-id-login (succeed)="modalOpen.set(false)"> </app-okno-id-login>
             }
             @else {
+              <div class="text-left md:text-center">
+                <div class="text-2xl pb-2">
+                  Вы уверены, что вы хотите отправить <i>анонимный</i> сабмит?
+                </div>
+                <div class="pb-4">
+                  Без OknoID вы не получите уведомлений о состоянии сабмита и не узнаете причину при отклонении
+                </div>
+              </div>
+
               <app-button preset="bluealt2 scale full" (click)="showRegistration.set(true)"> Войти в OknoID</app-button>
             }
 

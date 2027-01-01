@@ -1,43 +1,44 @@
 @if (this.id != "invalid") {
-<div class="mx-4">
+<div class="md:mx-6">
   <app-block color="[#000555]">
-    <div class="font-main text-[#000555] text-center font-bold mb-5 mt-5">
+    <div class="font-main text-left md:text-center font-bold mb-5 mt-5">
       <p class="text-5xl md:text-7xl">Поздравляем!</p>
-      <br />
-      <p class="text-4xl md:text-5xl">
-        Сабмит уже у нас.
-        <br />
-      </p>
-      <p>
+      <p class="text-3xl text-pink-500 md:text-5xl mt-2">
+        Сабмит уже у нас
       </p>
 
-      <br />
-      <p class="text-2xl md:text-4xl pb-4">
-        Он стал {{this.id}}-ой заявкой на OknoSubmit!
-        Как только мы одобрим сабмит, он появится
-        <a
-          class="inline-block transition-all duration-100 hover:scale-102  text-pink-500 hover:cursor-pointer hover:text-pink-400 "
-          routerLink="/submissions"
-          target="_blank"
-          >здесь</a
-        >
-      </p>
-      <hr />
-      <div class="text-2xl md:text-4xl pt-4 pb-4">
-        Принятые сабмиты участвуют в рулетке на стримах по OknoSubmit.
-        <br>
-        А также на сабмиты снимают обзоры люди из нашего комьюнити.
-        <br>
-        Весь контент по сабмиту прикрепляется к его карточке.
-        <br />
+      <div class="text-2xl md:text-4xl pb-4">
+        <div class="text-pink-500">
+          Он стал {{this.id}}-ой заявкой на OknoSubmit!
+        </div>
 
+        @if (oknowebService.oknoId()) {
+          Если мы одобрим сабмит, вы получите уведомление и игра появится здесь
+          <a
+            class="inline-block transition-all duration-100 hover:scale-102  text-pink-500 hover:cursor-pointer hover:text-pink-400 "
+            routerLink="/submissions"
+            target="_blank"
+            >здесь</a
+          >
+          <br>
+          В ином случае - вы получите причину отклонения (фидбек по игре/странице)
+        }
+        @else {
+          <div class="mt-2 pb-2 border-b-2 border-pink-500">
+            Поскольку вы отправили анонимный сабмит, то уведомлений о состоянии сабмита вы не получите.
+          </div>
+          <div class="mt-2 pb-2 border-b-2 border-pink-500">
+            Но разбор заявок обычно проводится на стримах.
+          </div>
+        }
       </div>
 
-      <hr>
-      <div class="text-2xl md:text-4xl pt-4">
+      <div class="text-2xl md:text-4xl pb-4">
+        Игры из библиотеки OknoSubmit будут продвигаться нашими контент-мейкерами посредством обзоров, разборов, стримов и прочего медиа
+      </div>
 
+      <div class="text-2xl md:text-4xl">
         Все уведомления о стримах, контенте сообщества здесь
-        <br>
         <a
           class="inline-block transition-all duration-100 hover:scale-102  text-pink-500 hover:cursor-pointer hover:text-pink-400 "
           href="https://telegram.me/oknogmdv"
@@ -48,7 +49,7 @@
 
       <br />
 
-      <app-button preset="full pinkalt2 t2" routeLink="/home">на главную</app-button>
+      <app-button preset="full bluealt2 t2 scale" routeLink="/home">HOME</app-button>
     </div>
   </app-block>
 </div>

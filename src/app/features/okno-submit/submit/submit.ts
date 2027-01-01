@@ -62,8 +62,9 @@ export class Submit extends Page {
     this.tags = tags;
   }
 
-  openLogin() {
-
+  openDialog() {
+    this.modalOpen.set(true)
+    this.showRegistration.set(false)
   }
 
   submit() {

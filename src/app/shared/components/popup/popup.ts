@@ -21,7 +21,7 @@ import { Button } from '../button/button';
           class="relative z-10 w-full md:w-3/4 shadow-2xl animate-[pop_0.2s_ease-out]"
           (click)="$event.stopPropagation()">
 
-          <div class="flex items-center justify-between border-b px-6 py-4">
+          <div class="flex items-center justify-between border-b-2 border-blue-500 px-6 py-2">
             <div class="w-full text-3xl text-center">{{ title() }}</div>
           </div>
 
