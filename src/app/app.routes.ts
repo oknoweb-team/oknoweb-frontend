@@ -13,7 +13,7 @@ import { ManifestPrelude } from './manifest-prelude/manifest-prelude';
 import { GamejamsPanel } from './features/panel/gamejams/gamejams-panel/gamejams-panel';
 import { GamejamsPage } from './features/gamejams-page/gamejams-page';
 import { CommunityContentEditor } from './features/panel/community-content-editor/community-content-editor';
-import { OknoIdLogin } from './features/okno-id/okno-id-login/okno-id-login';
+import { OknoIdLoginPage } from './features/okno-id/okno-id-login-page/okno-id-login-page';
 import { OknoIdMe } from './features/okno-id/okno-id-me/okno-id-me';
 import { PanelOknoIdEditRequests } from './features/panel/panel-okno-id-edit-requests/panel-okno-id-edit-requests';
 import { OknoIdPage } from './features/okno-id/okno-id-page/okno-id-page';
@@ -35,7 +35,7 @@ export const routes: Routes = [
       { path: 'notifications', component: NotificationsPage },
       { path: 'manifest-prelude', component: ManifestPrelude },
       { path: 'manifest', component: Manifest },
-      { path: 'login', component: OknoIdLogin },
+      { path: 'login', component: OknoIdLoginPage },
       { path: 'me', component: OknoIdMe },
       { path: 'requests', component: PanelOknoIdEditRequests},
       {

@@ -1,7 +1,7 @@
 <div class="px-[4vw]">
-  <div class="block w-full">
+  <div class="block w-full relative">
     <app-block color="pink-500">
-      <div class="flex w-full justify-center">
+      <div class="relative flex w-full justify-center">
         <img
           class="h-24 md:h-[12vw] object-contain object-center 3xl:mb-10"
           src="submit_form.png"
@@ -54,9 +54,30 @@
       <br>
 
       <app-button preset="full t4 pink scale" (click)="submit()"> <b>*submit*</b> </app-button>
+        <app-modal
+          [open]="modalOpen()"
+          title="SURE?"
+          confirmLabel="Да."
+          (closed)="modalOpen.set(false)"
+          (confirm)="openLogin()">
+            <div class="pb-2">
+              Вы уверены, что вы хотите отправить <i>анонимный</i> сабмит?
+            </div>
+            <div>
+              Отправляя анонимный сабмит, вы не получите уведомлений с причиной отклонения сабмита, в случае его отклонения
+            </div>
+
+            @if (showRegistration()) {
+              <app-okno-id-login (succeed)="modalOpen.set(false)"> </app-okno-id-login>
+            }
+            @else {
+              <app-button preset="bluealt2 scale full" (click)="showRegistration.set(true)"> Войти в OknoID</app-button>
+            }
+
+        </app-modal>
 
       <br />
       <br />
     </app-block>
   </div>
-  </div>
+</div>

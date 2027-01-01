@@ -1,20 +1,20 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
-import { Block } from '../../../shared/components/block/block';
 import { Button } from '../../../shared/components/button/button';
-import { Router } from '@angular/router';
-import { OknowebService } from '../../../core/oknoweb-service';
+import { Block } from '../../../shared/components/block/block';
+import { CommonModule } from '@angular/common';
 import { PageService } from '../../../core/services/page-service';
+import { OknowebService } from '../../../core/oknoweb-service';
 
 @Component({
+  imports: [FormsModule, CommonModule, Block, Button, OknoIdLogin ],
   selector: 'app-okno-id-login',
-  imports: [FormsModule, CommonModule, Block, Button ],
   templateUrl: './okno-id-login.html',
 })
 export class OknoIdLogin {
+  succeed = output<void>();
+
   private oknowebService  = inject(OknowebService);
-  private router: Router = inject(Router);
   protected pageService = inject(PageService);
 
   public token = '';
@@ -23,16 +23,11 @@ export class OknoIdLogin {
 
   public registration = signal(false);
 
-  ngOnInit() {
-    this.pageService.setNavigation([]);
-    this.pageService.setLogin()
-  }
-
   onLogin() {
     this.isLoading = true;
     this.oknowebService.tryLogin(this.token).subscribe((result) => {
       if (result) {
-        this.pageService.switchToMe()
+        this.succeed.emit();
         this.isLoading = false;
       }
       else {

@@ -1,59 +1,55 @@
-<div class="flex min-h-screen w-full items-center justify-center">
-  <app-block color="red-500" class="p-10 w-full max-w-500">
-    <div class="items-center justify-center m-4">
-      <h1 class="mb-6 text-center font-main text-5xl font-bold text-blue-800">OKNO ID LOGIN</h1>
+<div class="items-center justify-center m-4">
+  <h1 class="mb-6 text-center font-main text-5xl font-bold text-blue-800">OKNO ID LOGIN</h1>
 
-      @if (registration()) {
-        <div class="font-bold font-main text-3xl text-center border-t-4 border-b-4 border-red-600 pt-4 pb-4 mb-8">
-          1. Перейдите в
-          <a class="inline-block transition-all duration-100 hover:scale-102  text-blue-500 hover:cursor-pointer hover:text-blue-400 "
-              href="https://t.me/oknoservantbot"
-              target="_blank">
-              @oknoservantbot
-          </a>
-          <br>
-          2. Нажать "Регистрация"
-          <br>
-          3. Теперь пропишите команду /auth введите токен.
-          <br>
-          <div class="text-2xl">
-            Токены имеют свой срок жизни, сейчас они обновляются каждый день
-          </div>
-        </div>
-      }
-
-      <form (ngSubmit)="onLogin()" class="flex flex-col gap-4 mb-4">
-        <div class="flex flex-col gap-2">
-          <input
-            id="token"
-            name="token"
-            type="text"
-            [(ngModel)]="token"
-            placeholder="TOKEN"
-            autocomplete="off"
-            class="w-full text-center text-4xl md:text-6xl font-bold text-blue-700 border-blue-700 border-4"
-            maxlength="12"
-          />
-        </div>
-
-        <app-button preset="full blue scale" type="submit" [disabled]="!token.trim() || isLoading">
-          @if (isLoading) {
-            <span>Загрузка...</span>
-          } @else {
-            <span>Войти</span>
-          }
-        </app-button>
-
-        @if (error()) {
-          <p class="text-center text-sm font-bold text-pink-500">{{ error() }}</p>
-        }
-      </form>
-
-      @if (!registration()) {
-        <app-button preset="full blue scale" (click)="registrationMode()">
-          <span>Регистрация</span>
-        </app-button>
-      }
+  @if (registration()) {
+    <div class="font-bold font-main text-2xl text-center border-t-4 border-b-4 border-red-600 pt-4 pb-4 mb-8">
+      1. Перейдите в
+      <a class="inline-block transition-all duration-100 hover:scale-102  text-blue-500 hover:cursor-pointer hover:text-blue-400 "
+          href="https://t.me/oknoservantbot"
+          target="_blank">
+          @oknoservantbot
+      </a>
+      <br>
+      2. Нажать "Регистрация"
+      <br>
+      3. Теперь пропишите команду "/auth" и скопируйте токен.
+      <br>
+      <div class="text-xl">
+        Токены имеют свой срок жизни, сейчас они обновляются каждый день
+      </div>
     </div>
-  </app-block>
-  </div>
+  }
+
+  <form (ngSubmit)="onLogin()" class="flex flex-col gap-4 mb-4">
+    <div class="flex flex-col gap-2">
+      <input
+        id="token"
+        name="token"
+        type="text"
+        [(ngModel)]="token"
+        placeholder="TOKEN"
+        autocomplete="off"
+        class="w-full text-center text-4xl md:text-6xl font-bold text-blue-700 border-blue-700 border-4"
+        maxlength="12"
+      />
+    </div>
+
+    <app-button preset="full blue scale" type="submit" [disabled]="!token.trim() || isLoading">
+      @if (isLoading) {
+        <span>Загрузка...</span>
+      } @else {
+        <span>Войти</span>
+      }
+    </app-button>
+
+    @if (error()) {
+      <p class="text-center text-sm font-bold text-pink-500">{{ error() }}</p>
+    }
+  </form>
+
+  @if (!registration()) {
+    <app-button preset="full blue scale" (click)="registrationMode()">
+      <span>Регистрация</span>
+    </app-button>
+  }
+</div>

@@ -1,4 +1,4 @@
-import { Component, computed, inject, Signal } from '@angular/core';
+import { Component, computed, inject, signal, Signal } from '@angular/core';
 import { ActivatedRoute, ActivatedRouteSnapshot, ResolveFn, RouterStateSnapshot } from '@angular/router';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Block } from '../../../shared/components/block/block';
@@ -9,6 +9,8 @@ import { SubmitPayload, TagInfo } from '../../../core/models/submit.model';
 import { Button } from '../../../shared/components/button/button';
 import { OknowebService } from '../../../core/oknoweb-service';
 import { Page } from '../../page';
+import { ModalComponent } from '../../../shared/components/popup/popup';
+import { OknoIdLogin } from '../../okno-id/okno-id-login/okno-id-login';
 
 export const tagsResolver: ResolveFn<TagInfo[]> = (
   route: ActivatedRouteSnapshot,
@@ -25,12 +27,14 @@ export interface TagsRouteData
 
 @Component({
   selector: 'app-submit',
-  imports: [Button, Block, TagSelector, ReactiveFormsModule ],
+  imports: [Button, Block, TagSelector, ReactiveFormsModule, ModalComponent, OknoIdLogin ],
   templateUrl: './submit.html',
 })
 export class Submit extends Page {
+  modalOpen = signal(false);
+  showRegistration = signal(false)
+
   private route  = inject(ActivatedRoute);
-  private oknowebService = inject(OknowebService);
   private submitService = inject(SubmitService)
 
   private data = toSignal(this.route.data) as Signal<TagsRouteData>;
@@ -58,9 +62,16 @@ export class Submit extends Page {
     this.tags = tags;
   }
 
-  submit() {
-    if (this.name.value && this.link.value && this.additionalInfo.value && this.author.value) {
+  openLogin() {
 
+  }
+
+  submit() {
+    if (this.oknowebService.oknoId() == null) {
+      this.modalOpen.set(true)
+      return;
+    }
+    if (this.name.value && this.link.value && this.additionalInfo.value && this.author.value) {
       let payload: SubmitPayload = {
         name           : this.name.value,
         link           : this.link.value,

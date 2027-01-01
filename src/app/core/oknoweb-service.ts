@@ -13,6 +13,9 @@ export class OknowebService {
 
   private oknoIdService = inject(OknoIdService);
 
+  constructor() {
+  }
+
   tryLogin(token:string): Observable<boolean> {
     return this.oknoIdService.login(token).pipe(
       map(res => {
@@ -21,10 +24,14 @@ export class OknowebService {
       catchError(() => of(false))
     );
   }
-  fetchMe() {
+
+  fetchMe(callback?: (o:OknoId) => void) {
     this.oknoIdService.getMe().subscribe({
       next: (myOknoId) => {
         this._oknoId.set(myOknoId)
+        if (callback) {
+          callback(myOknoId)
+        }
       },
       error: (err: HttpErrorResponse) => {
       },
