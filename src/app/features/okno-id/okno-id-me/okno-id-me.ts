@@ -27,7 +27,7 @@ export class OknoIdMe {
   }
 
   private loadMe() {
-    this.oknowebService.fetchMe();
+    this.oknowebService.fetchMe((o) => {}, () => this.pageService.switchToLogin());
   }
 
   toggleEdit() {

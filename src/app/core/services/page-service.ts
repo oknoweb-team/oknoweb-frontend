@@ -79,6 +79,10 @@ export class PageService {
     this.router.navigate([`/home`]);
   }
 
+  switchToLogin() {
+    this.router.navigate([`/login`]);
+  }
+
   switchToManifestPrelude() {
     this.router.navigate([`/manifest-prelude`]);
   }
